@@ -3,6 +3,11 @@ on:
   push:
     branches: [feature/website-mvp]
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish approved nontransactional preview
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -51,6 +56,10 @@ jobs:
               assert 'noindex, nofollow' in html
               assert 'id="testimoni"' not in html
               Check().feed(html)
+          home = (root / "index.html").read_text()
+          assert "Preview desain Sunny Whispers" in home
+          for forbidden in ("wa.me/", "x.com/sunnywhispers8", "6287717326491", "@sunnywhispers8"):
+              assert forbidden not in home, forbidden
           assert not (root / "docs").exists()
           assert not any(p.suffix == ".map" for p in root.rglob("*"))
           PY
@@ -59,3 +68,22 @@ jobs:
           name: sunny-whispers-pages-preview
           path: dist
           retention-days: 7
+      - name: Upload Pages artifact
+        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/feature/website-mvp'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy approved preview
+        id: deployment
+        uses: actions/deploy-pages@v4
