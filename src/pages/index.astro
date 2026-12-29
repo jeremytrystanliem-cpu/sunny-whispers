@@ -5,10 +5,18 @@ import WhatsAppLink from "../components/WhatsAppLink.astro";
 import Services from "../components/Services.astro";
 import Testimonials from "../components/Testimonials.astro";
 import { site } from "../content/site";
+const visualReview = import.meta.env.BASE_URL.startsWith("/sunny-whispers");
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <BaseLayout>
+  {
+    visualReview && (
+      <p class="container" role="note">
+        Preview desain Sunny Whispers — pemesanan dan pembayaran tidak tersedia.
+      </p>
+    )
+  }
   <Header />
   <main id="main" tabindex="-1">
     <section class="container section hero">
@@ -42,15 +50,18 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         dan cerita dari sudut pandang lain.
       </p>
     </section>
-    <Services /><Testimonials />
+    <Services />{!visualReview && <Testimonials />}
     <section id="cara-pesan" class="container section">
       <h2>Cara pesan</h2>
       <p>
-        Pilih layanan, lalu hubungi Sunny Whispers melalui WhatsApp untuk
-        membicarakan pesananmu.
+        {visualReview
+          ? "Bagian ini merupakan contoh tampilan alur pemesanan."
+          : "Pilih layanan, lalu hubungi Sunny Whispers melalui WhatsApp untuk membicarakan pesananmu."}
       </p>
       <h3>Pembayaran QRIS</h3>
-      <p>Bayar dengan QRIS dan konfirmasikan pembayaran melalui WhatsApp.</p>
+      <p>{visualReview
+          ? "Pembayaran dinonaktifkan pada preview desain."
+          : "Bayar dengan QRIS dan konfirmasikan pembayaran melalui WhatsApp."}</p>
     </section>
     <section class="container section">
       <div class="closing">
@@ -62,9 +73,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div>
       <p class="brand">{site.brand}</p>
       <address>
-        <a href={site.whatsapp}>WhatsApp: {site.phone}</a><a href={site.x}>
-          X: {site.handle}
-        </a>
+        {
+          visualReview ? (
+            <span>Kontak dinonaktifkan pada preview.</span>
+          ) : (
+            <>
+              <a href={site.whatsapp}>WhatsApp: {site.phone}</a>
+              <a href={site.x}>X: {site.handle}</a>
+            </>
+          )
+        }
       </address>
     </div>
     <img
