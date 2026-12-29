@@ -30,6 +30,15 @@ test("Pages design preview is nontransactional and loads assets", async ({
     /6287717326491|877-1732-6491|@sunnywhispers8|Pembayaran QRIS/,
   );
   await page.locator(".lockup").scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        Array.from(document.images).every(
+          (img) => img.complete && img.naturalWidth > 0,
+        ),
+      ),
+    )
+    .toBe(true);
   await page.evaluate(() =>
     Promise.all(Array.from(document.images, (img) => img.decode())),
   );
