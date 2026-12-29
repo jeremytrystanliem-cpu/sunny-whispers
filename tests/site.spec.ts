@@ -25,6 +25,17 @@ test("rendered prices, channels and privacy", async ({ page, baseURL }) => {
     await expect(page.locator(`[data-service="${item.id}"] strong`)).toHaveText(
       "Rp" + item.priceIDR.toLocaleString("id-ID"),
     );
+  await expect(
+    page
+      .locator(".price-group")
+      .filter({ has: page.locator('[data-service="S04"]') })
+      .locator('p[lang="en"]'),
+  ).toHaveText(
+    "For every kind of connection — crushes, exes, lovers, situationships, and unfinished stories.",
+  );
+  await expect(page.locator("body")).not.toContainText(
+    /Konfirmasi harga|menunggu izin|Ilustrasi kucing asli/i,
+  );
   await expect(page.locator("#tentang")).toContainText("Wyspell Cat Deck");
   await expect(page.locator("#cara-pesan")).toContainText("Pembayaran QRIS");
   await expect(

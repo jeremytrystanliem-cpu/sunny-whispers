@@ -21,78 +21,76 @@ menggantikan status awal tersebut dan catatan v0.1 dari ZIP.
   beserta lisensi OFL. Modul menu eksternal agar CSP tetap ketat.
   Tidak ada backend, form transaksi, pelacak atau penyimpanan pelanggan.
 
-## Perbandingan visual
 
-Acuan berupa tiga gambar Figma dari pengguna. Perbandingan manual dengan
-hasil Chromium 156, tanpa klaim kesamaan piksel atau persetujuan desain.
+## Keputusan konten dan asal aset
 
-| Tangkapan layar | Hasil pengamatan |
+Konfirmasi perwakilan proyek, 29 Desember 2026, menggantikan status lama
+pada dokumen 03–05 untuk keputusan berikut.
+
+- S01–S10 dari transkripsi poster di Room 03 tetap berlaku. Tidak ada
+  perubahan nominal. Catatan konfirmasi harga dihapus. Deskripsi Inggris
+  asli Love Package dari Room 03, dipulihkan di `88f879d`, dipertahankan
+  dan diuji persis pada HTML. Pemesanan dan reading tetap melalui WhatsApp.
+  Pembayaran melalui QRIS dan konfirmasi melalui WhatsApp.
+- Adaptasi poster untuk situs dan pratinjau sosial diizinkan. Berkas
+  `sunny-whispers-room06-finalization.zip` tidak tersedia saat pemeriksaan.
+  ZIP sumber terdahulu tidak memuat gambar. Tidak ada lockup, hero,
+  favicon atau OG yang dapat diatribusikan atau diintegrasikan. Perlu
+  verifikasi transparansi, crop, resolusi, metadata, alt, srcset dan sizes
+  setelah menerima ekspor. Font berasal dari paket Fontsource Fraunces
+  6.0.2 dan Nunito Sans 6.0.1 dengan lisensi di public/licenses.
+- Perwakilan proyek mengonfirmasi persetujuan publikasi testimoni.
+  Pemilik menyimpan catatan asli secara privat. Register 03 berisi
+  40 slot administratif tanpa kutipan. Belum ada teks persis dan cakupan
+  penggunaan per kutipan untuk diperiksa. Bagian dan navigasi testimoni
+  tetap dihilangkan sampai tersedia kutipan anonim yang dapat diverifikasi.
+  Tidak ada percakapan atau bukti izin pribadi di repo.
+
+## Review visual terhadap ekspor Figma
+
+Tangkapan penuh Chromium 156 pada build lokal. Judul, warna, panel harga,
+urutan baca dan CTA mengikuti acuan. Placeholder pink dihapus. Tanpa
+ilustrasi, layout sementara menempatkan judul dan ajakan berdampingan
+mulai 768 px. Tidak tampak pemotongan pada ketiga tangkapan.
+
+| Tangkapan | Pengamatan |
 | --- | --- |
-| [Mobile 375 × 2465](review/mobile.png) | Menu disclosure, CTA hero selebar konten, ilustrasi setelah teks, harga satu kolom. |
-| [Tablet 768 × 1989](review/tablet.png) | Navigasi inline, tanpa CTA header, hero dan harga dua kolom. |
-| [Desktop 1440 × 2249](review/desktop.png) | CTA header, hero dua kolom, panel harga biru, penutup cream dan kontak bertumpuk. |
+| [Mobile 375 × 2274](review/mobile.png) | Menu ringkas, CTA selebar kolom, harga satu kolom. |
+| [Tablet 768 × 1795](review/tablet.png) | Navigasi inline, hero dan harga dua kolom, deskripsi Love membungkus. |
+| [Desktop 1440 × 1993](review/desktop.png) | Lebar isi 1200 px, CTA di header, penutup cream dan kontak bertumpuk. |
 
-Pada desktop, lebar isi 1200 px mengikuti gambar yang diberikan, berbeda
-dari usulan 1136 px di Room 05 §17. Posisi pemenggalan judul dan tinggi
-halaman berbeda. Teks pada bidang pink digelapkan untuk kontras.
-Nama brand berupa teks. Bidang ilustrasi berlabel khusus pratinjau.
-Tautan Kontak menggantikan Testimoni selama izin belum ada. Deskripsi
-Love Package ditahan dan catatan konfirmasi harga ditambahkan.
-
-## Bukti pengujian lokal
+## Validasi revisi konten
 
 Debian 13, Node 24.22.3, npm 11.19.1, Chromium 156.0.8078.79.
-Perintah reproduksi ada di [README](../README.md).
+Perintah ada di [README](../README.md).
 
-| Pemeriksaan | Hasil |
-| --- | --- |
-| npm ci dan npm audit | Instalasi bersih berhasil, 0 kerentanan yang dilaporkan. |
-| validate:content | 10 layanan cocok dengan tabel 03 dan 04, ID unik, harga integer positif, WA/X sesuai, 40 entri HOLD. |
-| astro check | 17 file, 0 error, 0 peringatan, 0 hint. |
-| ESLint, Prettier, actionlint | Lulus. |
-| astro build | Lulus, index.html dan 404.html. |
-| Playwright lokal | 26/26 lulus pada Chromium desktop dan emulasi mobile. CDN Playwright mengembalikan 403 sehingga memakai Chromium sistem. |
-| axe | Tidak terdeteksi pelanggaran pada beranda, menu terbuka dan 404 di kedua profil Chromium. |
-| Layout | Tidak ada overflow halaman pada 320, 375, 767, 768, 769, 1023, 1024, 1025 dan 1440 px. Uji tambahan ukuran font root 200% dan jarak teks diperbesar pada 320, 812 landscape, 768 dan 1440 px juga tidak menunjukkan overflow halaman. |
-| Navigasi | Enter, Escape, fokus kembali, skip link, anchor, navigasi tanpa JS, pemulihan 404, sepuluh harga dan href WA/X lulus. Tidak mengirim pesan. |
-| Privasi | Tidak ada request pihak ketiga pada pemuatan beranda, cookie atau entri Web Storage. Inspeksi dist tidak menemukan source map atau data testimoni. Header beranda lokal mencakup CSP, no-referrer, nosniff, Permissions-Policy dan noindex. Uji ulang header 404 di hosting. |
+- npm ci berhasil. Validasi baseline dan konten, ESLint, Prettier, build
+  statis (index dan 404) lulus. Astro check tanpa error, warning atau hint.
+  npm audit melaporkan nol kerentanan.
+- Playwright lokal 26/26 lulus di Chromium desktop dan mobile. axe pada
+  beranda, menu terbuka dan 404 tanpa pelanggaran terdeteksi. Uji mencakup
+  Enter, Escape, fokus, anchor, tanpa JS, href WA/X, harga, teks Inggris,
+  ketiadaan placeholder dan pemberitahuan harga, CSP, cookie, Web Storage
+  dan request pihak ketiga saat pemuatan awal.
+- Reflow lulus pada 320, 375, 767, 768, 769, 1023, 1024, 1025 dan 1440 px.
+  [CI PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6/checks)
+  menjalankan suite lengkap. Inventaris lokal mencatat 65 tes di Chromium,
+  Firefox, WebKit dan dua profil mobile. Lihat status per commit di PR.
 
-### GitHub Actions
+### Lighthouse mobile 12.8.2
 
-[Run 52527921428](https://github.com/jeremytrystanliem-cpu/sunny-whispers/actions/runs/52527921428)
-pada `6ebdf8d` lulus, termasuk instalasi tiga engine, test:e2e dan audit.
-Playwright --list menemukan 65 tes dalam lima profil (Chromium, Firefox,
-WebKit, Chromium mobile 375 dan WebKit mobile 390). Status tiap langkah
-diverifikasi melalui API GitHub. Unduhan log mentah ditolak (403), sehingga
-jumlah tersebut berasal dari inventaris lokal.
+Tiga pengukuran lokal menghasilkan performa 100/100/100, LCP
+1,36/1,51/1,51 detik (median 1,51), CLS 0 dan transfer 79.432 byte.
+Aksesibilitas 100, praktik terbaik 96 (favicon.ico 404) dan SEO 63
+(noindex pratinjau). Hasil hanya untuk versi teks. Ulangi setelah
+integrasi gambar. Belum ada pengukuran lapangan.
 
-### Performa dan SEO
+## Tindak lanjut
 
-Lighthouse 12.8.2 mobile pada build statis lokal, tiga pengukuran.
-Skor performa 100/100/100, LCP 1,40/1,53/1,36 detik (median 1,40),
-CLS 0 pada ketiganya. Transfer 79.820 byte. Ukuran berkas JS 502 byte,
-CSS 6.572 byte, font 71.284 byte. Ulangi setelah ilustrasi tersedia.
-Belum ada data lapangan p75 atau INP.
-
-Aksesibilitas 100, praktik terbaik 96 (favicon.ico 404), SEO 63
-(noindex disengaja). Metadata bahasa, judul, deskripsi dan Open Graph
-teks tersedia. Akses pratinjau tetap memerlukan kontrol hosting.
-
-## Backlog dan penerimaan
-
-- #1 — Impor dan lockfile tersedia. Jalankan ulang CI setiap perubahan.
-- #2 — AC-01/09. Verifikasi hak logo, ilustrasi, favicon dan OG, tinjau crop,
-  font, anonimitas visual, kesesuaian Figma dan approval desain.
-- #3 — AC-02/06. Validasi harga berlaku terhadap poster terbaru dan putuskan
-  deskripsi Love Package. Hanya publikasikan kutipan anonim berizin.
-  FR-06 memerlukan bukti izin atau pengecualian tertulis sebelum rilis penuh.
-- #4 — AC-03/04/05/07/08. Reading dan konfirmasi QRIS via WhatsApp,
-  nomor cadangan dan tautan X tersedia. Uji profil eksternal, perangkat
-  Android/iOS nyata, pembaca layar dan zoom browser manual masih diperlukan.
-- #5 — AC-10. Konfirmasi domain sebelum canonical dan sitemap. Verifikasi
-  HTTPS, seluruh header, retensi log, akses privat, rollback, persetujuan
-  konten dan otorisasi rilis. Jangan rilis placeholder.
-
-## Finalization decisions — 29 December 2026
-
-Jeremy confirmed poster adaptation rights for website/social preview, current validity of all ten poster prices, use of the original English Love Package description, and existing testimonial consent (source and evidence still to be supplied and reviewed). This is not blanket client release approval. The Love Package copy was restored in commit `88f879d`. Existing prices remain unchanged. The prior CI and Lighthouse evidence predates this change; rerun validation. Original poster files and testimonial source/evidence remain required for asset integration and privacy review. Keep testimonials withheld until verified. No production deployment.
+- #1 dan #4 — lihat hasil build dan matriks browser di PR. Lanjutkan uji
+  pembaca layar, perangkat fisik dan profil bisnis dengan pemilik.
+- #2 dan #3 — terima aset dan instruksi integrasi, verifikasi kutipan
+  anonim dan cakupannya, ulangi review visual, aksesibilitas dan performa.
+- #5 — domain untuk canonical, sitemap dan URL sosial absolut, pengaturan
+  hosting, privasi log, akses pratinjau, HTTPS dan persetujuan rilis
+  masih memerlukan keputusan pemilik. Tidak ada deployment.

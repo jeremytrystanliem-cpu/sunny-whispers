@@ -25,8 +25,7 @@ body {
 h1,
 h2,
 h3,
-.brand,
-.hero-decor strong {
+.brand {
   font-family: var(--sw-font-heading);
   color: var(--sw-heading);
   line-height: 1.2;
@@ -41,8 +40,7 @@ h2 {
   font-size: var(--sw-type-h2);
 }
 h3,
-.brand,
-.hero-decor strong {
+.brand {
   font-size: 1.375rem;
   margin-bottom: 0.5rem;
 }
@@ -155,10 +153,30 @@ address a:hover,
   display: grid;
   gap: 24px;
 }
+.hero h1 {
+  margin: 0;
+  text-wrap: balance;
+}
+.hero-copy {
+  max-width: 48ch;
+}
+#tentang p {
+  max-width: 65ch;
+}
 .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   font-size: 0.875rem;
   margin-bottom: 1rem;
+}
+.eyebrow::before {
+  content: "";
+  width: 2.5rem;
+  height: 4px;
+  background: var(--sw-accent);
 }
 .actions {
   display: grid;
@@ -171,20 +189,6 @@ address a:hover,
   display: flex;
   align-items: center;
   min-height: 44px;
-}
-.hero-decor {
-  min-height: 15rem;
-  background: var(--sw-accent);
-  border-radius: var(--sw-radius-lg);
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  color: #45222b;
-  font-size: 0.875rem;
-}
-.hero-decor strong {
-  color: inherit;
 }
 .price-panel {
   background: var(--sw-action);
@@ -234,8 +238,12 @@ address a:hover,
   font-weight: 400;
   white-space: nowrap;
 }
-.price-note {
-  margin: 24px 0 12px;
+.price-panel .cta {
+  margin-top: 24px;
+}
+.price-group ul + p {
+  margin: 8px 0 0;
+  max-width: 50ch;
 }
 .closing,
 figure {
@@ -279,10 +287,8 @@ address a {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero {
-    align-items: start;
-  }
-  .hero-decor {
-    min-height: 20rem;
+    align-items: center;
+    column-gap: clamp(2rem, 6vw, 6rem);
   }
   .price-grid {
     column-gap: 40px;
@@ -293,7 +299,7 @@ address a {
 }
 @media (min-width: 1024px) {
   .header {
-    padding-top: clamp(3rem, 9.45vw, 8.5rem);
+    padding-top: 3rem;
   }
   .header .cta {
     display: inline-flex;
