@@ -7,7 +7,7 @@ export default defineConfig({
   forbidOnly: true,
   use: { baseURL },
   webServer: {
-    command: "npm run preview -- --ignore-lock --host 127.0.0.1",
+    command: "npm run preview",
     url: baseURL,
     reuseExistingServer: !process.env.CI,
   },
