@@ -36,6 +36,8 @@ test("rendered prices, channels and privacy", async ({ page, baseURL }) => {
   await expect(page.locator("body")).not.toContainText(
     /Konfirmasi harga|menunggu izin|Ilustrasi kucing asli/i,
   );
+  await expect(page.locator("#faq")).toContainText("Wyspell Cat Deck");
+  await expect(page.locator("#faq")).toContainText("QRIS");
   await expect(page.locator("#tentang")).toContainText("Wyspell Cat Deck");
   await expect(page.locator("#cara-pesan")).toContainText("Pembayaran QRIS");
   await expect(
