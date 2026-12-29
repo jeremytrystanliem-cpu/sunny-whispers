@@ -65,7 +65,9 @@ test("rendered prices, channels and privacy", async ({ page, baseURL }) => {
   expect(thirdParty).toEqual([]);
   await audit(page);
 });
-for (const width of [320, 375, 767, 768, 769, 1023, 1024, 1025, 1440])
+for (const width of [
+  320, 375, 390, 430, 767, 768, 769, 1023, 1024, 1025, 1280, 1440, 1920,
+])
   test(`reflow ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
