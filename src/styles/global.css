@@ -154,12 +154,23 @@ address a:hover,
   gap: 24px;
 }
 .hero h1 {
-  margin: 0;
-  text-wrap: balance;
+  margin-bottom: 1rem;
 }
-.hero-copy {
-  max-width: 48ch;
+.hero-art {
+  aspect-ratio: 4 / 3;
+  display: block;
+  width: 100%;
+  height: auto;
+  background: var(--sw-accent);
+  border-radius: var(--sw-radius-lg);
+  object-fit: contain;
 }
+.lockup {
+  width: min(15rem, 100%);
+  height: auto;
+  display: block;
+}
+
 #tentang p {
   max-width: 65ch;
 }
@@ -255,6 +266,11 @@ figure {
   font-size: 1.75rem;
 }
 footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   padding-bottom: var(--sw-section-gap);
 }
 address {
@@ -265,6 +281,13 @@ address a {
   width: fit-content;
 }
 @media (max-width: 767px) {
+  footer {
+    flex-direction: column;
+    text-align: center;
+  }
+  address a {
+    margin-inline: auto;
+  }
   .actions .cta {
     width: 100%;
   }
@@ -288,7 +311,7 @@ address a {
   }
   .hero {
     align-items: center;
-    column-gap: clamp(2rem, 6vw, 6rem);
+    column-gap: 24px;
   }
   .price-grid {
     column-gap: 40px;
@@ -305,7 +328,7 @@ address a {
     display: inline-flex;
   }
   .hero {
-    margin-top: 6rem;
+    margin-top: var(--sw-section-gap);
   }
   h1 {
     letter-spacing: -0.01em;

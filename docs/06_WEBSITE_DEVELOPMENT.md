@@ -21,76 +21,71 @@ menggantikan status awal tersebut dan catatan v0.1 dari ZIP.
   beserta lisensi OFL. Modul menu eksternal agar CSP tetap ketat.
   Tidak ada backend, form transaksi, pelacak atau penyimpanan pelanggan.
 
+## Handoff Room 07 — aset dan keputusan konten
 
-## Keputusan konten dan asal aset
+Revisi dari `8bbd43f`. Sumber enam berkas publik adalah
+`sunny-whispers-room06-finalization.zip`, SHA-256
+`e45f272031108b3a50a1dd53a5b3adb35fe76ee1f5c2e422715bf13446d6e19d`.
+Seluruh ekspor sama persis dengan berkas ZIP. Perwakilan proyek mengizinkan
+adaptasi poster untuk website dan pratinjau sosial.
 
-Konfirmasi perwakilan proyek, 29 Desember 2026, menggantikan status lama
-pada dokumen 03–05 untuk keputusan berikut.
-
-- S01–S10 dari transkripsi poster di Room 03 tetap berlaku. Tidak ada
-  perubahan nominal. Catatan konfirmasi harga dihapus. Deskripsi Inggris
-  asli Love Package dari Room 03, dipulihkan di `88f879d`, dipertahankan
-  dan diuji persis pada HTML. Pemesanan dan reading tetap melalui WhatsApp.
-  Pembayaran melalui QRIS dan konfirmasi melalui WhatsApp.
-- Adaptasi poster untuk situs dan pratinjau sosial diizinkan. Berkas
-  `sunny-whispers-room06-finalization.zip` tidak tersedia saat pemeriksaan.
-  ZIP sumber terdahulu tidak memuat gambar. Tidak ada lockup, hero,
-  favicon atau OG yang dapat diatribusikan atau diintegrasikan. Perlu
-  verifikasi transparansi, crop, resolusi, metadata, alt, srcset dan sizes
-  setelah menerima ekspor. Font berasal dari paket Fontsource Fraunces
-  6.0.2 dan Nunito Sans 6.0.1 dengan lisensi di public/licenses.
-- Perwakilan proyek mengonfirmasi persetujuan publikasi testimoni.
-  Pemilik menyimpan catatan asli secara privat. Register 03 berisi
-  40 slot administratif tanpa kutipan. Belum ada teks persis dan cakupan
-  penggunaan per kutipan untuk diperiksa. Bagian dan navigasi testimoni
-  tetap dihilangkan sampai tersedia kutipan anonim yang dapat diverifikasi.
-  Tidak ada percakapan atau bukti izin pribadi di repo.
-
-## Review visual terhadap ekspor Figma
-
-Tangkapan penuh Chromium 156 pada build lokal. Judul, warna, panel harga,
-urutan baca dan CTA mengikuti acuan. Placeholder pink dihapus. Tanpa
-ilustrasi, layout sementara menempatkan judul dan ajakan berdampingan
-mulai 768 px. Tidak tampak pemotongan pada ketiga tangkapan.
-
-| Tangkapan | Pengamatan |
+| Aset | Penggunaan dan verifikasi |
 | --- | --- |
-| [Mobile 375 × 2274](review/mobile.png) | Menu ringkas, CTA selebar kolom, harga satu kolom. |
-| [Tablet 768 × 1795](review/tablet.png) | Navigasi inline, hero dan harga dua kolom, deskripsi Love membungkus. |
-| [Desktop 1440 × 1993](review/desktop.png) | Lebar isi 1200 px, CTA di header, penutup cream dan kontak bertumpuk. |
+| sw-brand-lockup.webp | Rekonstruksi berbantuan AI 768×512, bukan master asli. Footer menampilkan lockup transparan di samping nama brand dalam HTML. Header mempertahankan teks sesuai Figma. |
+| sw-hero-cat-*.webp | Ilustrasi transparan 480×320, 800×533 dan 1200×800. srcset dan sizes mengikuti grid. Prioritas tinggi, bingkai 4:3 dan object-fit contain menjaga seluruh siluet. Kedua gambar dekoratif memakai alt kosong agar pembaca layar tidak mengulang nama. |
+| favicon.ico | Ukuran 16, 32 dan 48 piksel. Tautan ikon tersedia di kedua halaman. |
+| sw-social-preview.jpg | Komposisi poster asli 1200×630. Build uji dengan opsi Astro --site pada domain .invalid menghasilkan URL absolut og:image dan twitter:image serta mempertahankan noindex. Build biasa menunggu origin resmi. |
 
-## Validasi revisi konten
+S01–S10 dari poster sudah dikonfirmasi berlaku. Deskripsi Inggris Love
+Package dari Room 03 dipertahankan dan diuji. Reading dan pemesanan
+melalui WhatsApp, pembayaran QRIS dengan konfirmasi WhatsApp.
 
-Debian 13, Node 24.22.3, npm 11.19.1, Chromium 156.0.8078.79.
-Perintah ada di [README](../README.md).
+Perwakilan mengonfirmasi persetujuan testimoni secara umum. INTEGRATION.md
+memuat tiga kandidat (sumber 8, 7 dan 3) tanpa sumber resolusi penuh
+atau pemetaan izin per kutipan. Verifikasi ejaan, redaksi anonim dan
+cakupan publikasi setiap kutipan dengan pemilik sebelum mengaktifkan
+bagian dan navigasi testimoni. Bukti izin tetap privat. Tidak ada
+percakapan, kutipan kandidat atau berkas handoff mentah di repo.
 
-- npm ci berhasil. Validasi baseline dan konten, ESLint, Prettier, build
-  statis (index dan 404) lulus. Astro check tanpa error, warning atau hint.
-  npm audit melaporkan nol kerentanan.
-- Playwright lokal 26/26 lulus di Chromium desktop dan mobile. axe pada
-  beranda, menu terbuka dan 404 tanpa pelanggaran terdeteksi. Uji mencakup
-  Enter, Escape, fokus, anchor, tanpa JS, href WA/X, harga, teks Inggris,
-  ketiadaan placeholder dan pemberitahuan harga, CSP, cookie, Web Storage
-  dan request pihak ketiga saat pemuatan awal.
-- Reflow lulus pada 320, 375, 767, 768, 769, 1023, 1024, 1025 dan 1440 px.
-  [CI PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6/checks)
-  menjalankan suite lengkap. Inventaris lokal mencatat 65 tes di Chromium,
-  Firefox, WebKit dan dua profil mobile. Lihat status per commit di PR.
+## Review visual
+
+Perbandingan manual Chromium 156 dengan tiga ekspor Figma. Panel pink
+kini memuat ilustrasi kucing. Tidak terlihat gambar terpotong, distorsi
+atau latar buram pada WebP. Halaman berbeda tinggi dari frame karena
+deskripsi asli, penghilangan testimoni dan lockup footer.
+
+| Tangkapan penuh | Hasil |
+| --- | --- |
+| [Mobile 375 × 2723](review/mobile.png) | Menu disclosure, CTA selebar kolom, gambar setelah CTA, harga satu kolom dan footer terpusat. |
+| [Tablet 768 × 2047](review/tablet.png) | Navigasi inline, hero dan harga dua kolom. |
+| [Desktop 1440 × 2249](review/desktop.png) | Lebar isi 1200 px, CTA header dan hero, gambar 588 px dan kontak di samping lockup. |
+
+## Pengujian setelah integrasi
+
+Debian 13, Node 24.22.3, npm 11.19.1. Perintah di [README](../README.md).
+
+- npm ci, validate:content, Astro check (17 file tanpa diagnostik),
+  ESLint, Prettier dan build statis lulus. npm audit melaporkan nol kerentanan.
+- Chromium lokal desktop dan mobile 28/28 lulus. axe pada beranda, menu
+  terbuka dan 404 tanpa pelanggaran terdeteksi. Navigasi keyboard, tanpa JS,
+  privasi, href resmi, harga, teks Inggris, decoding seluruh WebP dan JPEG,
+  favicon dan reflow 320–1440 px lulus.
+- [CI PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6/checks)
+  menjalankan Chromium, Firefox, WebKit dan dua profil mobile. Inventaris
+  lokal berisi 70 tes. Lihat hasil per commit pada PR.
 
 ### Lighthouse mobile 12.8.2
 
-Tiga pengukuran lokal menghasilkan performa 100/100/100, LCP
-1,36/1,51/1,51 detik (median 1,51), CLS 0 dan transfer 79.432 byte.
-Aksesibilitas 100, praktik terbaik 96 (favicon.ico 404) dan SEO 63
-(noindex pratinjau). Hasil hanya untuk versi teks. Ulangi setelah
-integrasi gambar. Belum ada pengukuran lapangan.
+Tiga run lokal setelah integrasi menghasilkan performa 99/99/100,
+LCP median 1,80 detik, CLS 0, transfer 199.703 byte, aksesibilitas 100,
+praktik terbaik 100 dan SEO 66. Hanya crawlability gagal pada kategori
+SEO karena noindex yang disengaja. Hasil lab tidak mengukur INP lapangan.
 
-## Tindak lanjut
+## Tindak lanjut Room 07
 
-- #1 dan #4 — lihat hasil build dan matriks browser di PR. Lanjutkan uji
-  pembaca layar, perangkat fisik dan profil bisnis dengan pemilik.
-- #2 dan #3 — terima aset dan instruksi integrasi, verifikasi kutipan
-  anonim dan cakupannya, ulangi review visual, aksesibilitas dan performa.
-- #5 — domain untuk canonical, sitemap dan URL sosial absolut, pengaturan
-  hosting, privasi log, akses pratinjau, HTTPS dan persetujuan rilis
-  masih memerlukan keputusan pemilik. Tidak ada deployment.
+- Uji perangkat Android/iOS, zoom, pembaca layar dan handoff WhatsApp/X
+  tanpa mengirim pesan. Review visual lockup rekonstruksi dengan pemilik.
+- Konfirmasi kutipan per sumber atau pengecualian tertulis FR-06.
+- Setelah domain resmi tersedia, tetapkan Astro site, periksa kartu sosial,
+  canonical, sitemap, HTTPS, header, privasi log dan pembatasan akses.
+  Pertahankan noindex untuk pratinjau. Rilis memerlukan persetujuan terpisah.

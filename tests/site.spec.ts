@@ -118,3 +118,54 @@ test("skip link and missing page recovery", async ({ page }) => {
   await page.keyboard.press("Enter");
   await expect(page.locator("main")).toBeFocused();
 });
+
+test("poster artwork, favicon and social preview load", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("link", { name: "Sunny Whispers", exact: true }),
+  ).toBeVisible();
+  const hero = page.locator(".hero-art");
+  await expect(hero).toHaveAttribute("alt", "");
+  await expect(hero).toHaveCSS("object-fit", "contain");
+  await page.locator(".lockup").scrollIntoViewIfNeeded();
+  await page.evaluate(() =>
+    Promise.all(Array.from(document.images, (img) => img.decode())),
+  );
+  expect(
+    await hero.evaluate((img: HTMLImageElement) => img.currentSrc),
+  ).toMatch(/sw-hero-cat-(480|800|1200)w\.webp$/);
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute(
+    "href",
+    "/favicon.ico",
+  );
+  const icon = await request.get("/favicon.ico");
+  expect(icon.ok()).toBeTruthy();
+  expect(icon.headers()["content-type"]).toMatch(/^image\//);
+  const dimensions = await page.evaluate(async () => {
+    const paths = [
+      "/sw-social-preview.jpg",
+      "/sw-brand-lockup.webp",
+      "/sw-hero-cat-480w.webp",
+      "/sw-hero-cat-800w.webp",
+      "/sw-hero-cat-1200w.webp",
+    ];
+    return Promise.all(
+      paths.map(async (src) => {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        return [img.naturalWidth, img.naturalHeight];
+      }),
+    );
+  });
+  expect(dimensions).toEqual([
+    [1200, 630],
+    [768, 512],
+    [480, 320],
+    [800, 533],
+    [1200, 800],
+  ]);
+});
