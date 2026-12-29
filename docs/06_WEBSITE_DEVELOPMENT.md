@@ -92,3 +92,7 @@ teks tersedia. Akses pratinjau tetap memerlukan kontrol hosting.
 - #5 — AC-10. Konfirmasi domain sebelum canonical dan sitemap. Verifikasi
   HTTPS, seluruh header, retensi log, akses privat, rollback, persetujuan
   konten dan otorisasi rilis. Jangan rilis placeholder.
+
+## Finalization decisions — 29 December 2026
+
+Jeremy confirmed poster adaptation rights for website/social preview, current validity of all ten poster prices, use of the original English Love Package description, and existing testimonial consent (source and evidence still to be supplied and reviewed). This is not blanket client release approval. The Love Package copy was restored in commit `88f879d`. Existing prices remain unchanged. The prior CI and Lighthouse evidence predates this change; rerun validation. Original poster files and testimonial source/evidence remain required for asset integration and privacy review. Keep testimonials withheld until verified. No production deployment.
