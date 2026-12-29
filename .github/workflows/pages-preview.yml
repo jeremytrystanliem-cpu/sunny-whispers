@@ -1,0 +1,61 @@
+name: Pages preview validation
+on:
+  push:
+    branches: [feature/website-mvp]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    if: github.ref == 'refs/heads/feature/website-mvp'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:content
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e -- --reporter=github,line
+      - run: npm audit --audit-level=high
+      - run: npm run build
+        env:
+          PAGES_PREVIEW: "1"
+      - name: Validate preview artifact
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from html.parser import HTMLParser
+          from urllib.parse import urlsplit
+          root = Path("dist")
+          prefix = "/sunny-whispers/"
+          class Check(HTMLParser):
+              def handle_starttag(self, tag, attrs):
+                  a = dict(attrs)
+                  for key in ("href", "src", "srcset"):
+                      if key not in a: continue
+                      values = [v.strip().split()[0] for v in a[key].split(",")] if key == "srcset" else [a[key]]
+                      for value in values:
+                          if value.startswith("/"):
+                              assert value.startswith(prefix), value
+                              path = root / urlsplit(value).path.removeprefix(prefix)
+                              assert path.exists(), value
+          for name in ("index.html", "404.html"):
+              html = (root / name).read_text()
+              assert 'noindex, nofollow' in html
+              assert 'id="testimoni"' not in html
+              Check().feed(html)
+          assert not (root / "docs").exists()
+          assert not any(p.suffix == ".map" for p in root.rglob("*"))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sunny-whispers-pages-preview
+          path: dist
+          retention-days: 7
