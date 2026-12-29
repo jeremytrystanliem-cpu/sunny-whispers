@@ -3,4 +3,10 @@ import { site } from "../content/site";
 const { label = "Pesan via WhatsApp" } = Astro.props;
 ---
 
-<a class="cta" href={site.whatsapp}>{label}</a>
+{
+  import.meta.env.BASE_URL.startsWith("/sunny-whispers") ? (
+    <span class="cta" aria-disabled="true">{label}</span>
+  ) : (
+    <a class="cta" href={site.whatsapp}>{label}</a>
+  )
+}
