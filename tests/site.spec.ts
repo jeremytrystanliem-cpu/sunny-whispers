@@ -131,6 +131,15 @@ test("poster artwork, favicon and social preview load", async ({
   await expect(hero).toHaveAttribute("alt", "");
   await expect(hero).toHaveCSS("object-fit", "contain");
   await page.locator(".lockup").scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      page
+        .locator(".lockup")
+        .evaluate(
+          (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
+        ),
+    )
+    .toBe(true);
   await page.evaluate(() =>
     Promise.all(Array.from(document.images, (img) => img.decode())),
   );
