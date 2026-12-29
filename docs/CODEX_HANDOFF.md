@@ -1,0 +1,2 @@
+# Codex handoff
+Use develop as base. Read AGENTS.md and docs/00–05. Import the existing source archive if source is missing; do not replace it with an unrelated scaffold. Generate and commit package-lock.json, fix CI, compare responsive implementation to Figma, resolve approved asset and content gaps, run all checks and document results. Open PR to develop. No production deployment. See GitHub issues for backlog.
