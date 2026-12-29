@@ -1,0 +1,21 @@
+---
+import { testimonials } from "../content/testimonials";
+---
+
+{
+  testimonials.length > 0 && (
+    <section id="testimoni" class="container section">
+      <>
+        <h2>Cerita dari pelanggan Sunny Whispers</h2>
+        <div class="quotes">
+          {testimonials.map((t) => (
+            <figure>
+              <blockquote>{t.quote}</blockquote>
+              {t.attribution && <figcaption>{t.attribution}</figcaption>}
+            </figure>
+          ))}
+        </div>
+      </>
+    </section>
+  )
+}

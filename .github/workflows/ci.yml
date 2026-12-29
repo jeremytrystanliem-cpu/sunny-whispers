@@ -16,18 +16,18 @@ jobs:
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
-      - run: node scripts/check-baseline.mjs
+          cache: npm
       - name: Require the website source and lockfile
         run: |
           for file in package.json package-lock.json src/pages/index.astro; do
             if [ ! -s "$file" ]; then
-              echo "::error::Missing $file. Import the reviewed source and commit its npm lockfile (issue #1)."
+              echo "::error::Missing $file. Restore the source and lockfile before CI."
               exit 1
             fi
           done

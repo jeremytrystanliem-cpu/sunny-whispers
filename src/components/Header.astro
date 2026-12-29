@@ -1,0 +1,50 @@
+---
+import { site } from "../content/site";
+import { testimonials } from "../content/testimonials";
+import WhatsAppLink from "./WhatsAppLink.astro";
+---
+
+<header class="container header">
+  <a class="brand" href="/">{site.brand}</a><button
+    id="menu"
+    hidden
+    aria-expanded="false"
+    aria-controls="nav"
+  >
+    Menu <span aria-hidden="true">☰</span>
+  </button><nav id="nav" aria-label="Navigasi utama">
+    <a href="#tentang">Tentang</a><a href="#layanan">Layanan</a>{
+      testimonials.length > 0 && <a href="#testimoni">Testimoni</a>
+    }<a href="#cara-pesan">Cara pesan</a><a href="#kontak">Kontak</a>
+  </nav><WhatsAppLink />
+</header>
+<script>
+  const button = document.querySelector<HTMLButtonElement>("#menu");
+  const nav = document.querySelector<HTMLElement>("#nav");
+  if (button && nav) {
+    const mq = matchMedia("(min-width: 768px)");
+    const set = (open: boolean) => {
+      nav.hidden = !open;
+      button.setAttribute("aria-expanded", String(open));
+    };
+    const sync = () => {
+      button.hidden = mq.matches;
+      set(mq.matches);
+    };
+    sync();
+    mq.addEventListener("change", sync);
+    button.addEventListener("click", () => set(nav.hidden));
+    nav.addEventListener("click", (e) => {
+      if (!mq.matches && e.target instanceof HTMLAnchorElement) {
+        set(false);
+        button.focus();
+      }
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !mq.matches && !nav.hidden) {
+        set(false);
+        button.focus();
+      }
+    });
+  }
+</script>

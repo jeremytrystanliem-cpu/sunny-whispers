@@ -1,0 +1,23 @@
+---
+import services from "../content/services.json";
+import PriceGroup from "./PriceGroup.astro";
+import WhatsAppLink from "./WhatsAppLink.astro";
+const groups = [...new Set(services.map((s) => s.group))];
+---
+
+<section id="layanan" class="container section">
+  <div class="price-panel">
+    <h2>Layanan &amp; harga</h2><div class="price-grid">
+      {
+        groups.map((group) => (
+          <PriceGroup
+            group={group}
+            items={services.filter((s) => s.group === group)}
+          />
+        ))
+      }
+    </div><p class="price-note">
+      Konfirmasi harga berlaku melalui WhatsApp.
+    </p><WhatsAppLink />
+  </div>
+</section>

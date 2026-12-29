@@ -1,0 +1,26 @@
+---
+import "../styles/tokens.css";
+import "../styles/global.css";
+const description =
+  "Kenali Sunny Whispers, layanan tarot reading dengan Wyspell Cat Deck melalui WhatsApp.";
+const { title = "Sunny Whispers | Tarot Reading via WhatsApp" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    /><meta name="robots" content="noindex, nofollow" /><meta
+      name="description"
+      content={description}
+    /><meta property="og:description" content={description} /><meta
+      property="og:locale"
+      content="id_ID"
+    /><meta name="referrer" content="no-referrer" /><meta
+      property="og:title"
+      content={title}
+    /><meta property="og:type" content="website" /><title>{title}</title>
+  </head><body><a class="skip" href="#main">Lewati ke konten</a><slot /></body>
+</html>

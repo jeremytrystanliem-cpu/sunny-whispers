@@ -35,3 +35,20 @@ for (const [index, row] of register.entries()) {
   assert.equal(row.at(-1), "HOLD", row[0]);
 }
 console.log("All 40 testimonial register entries remain on hold.");
+
+const data = JSON.parse(
+  readFileSync(
+    new URL("../src/content/services.json", import.meta.url),
+    "utf8",
+  ),
+);
+assert.deepEqual(
+  data,
+  services.map(([id, group, variant, , price]) => ({
+    id,
+    group,
+    variant,
+    priceIDR: Number(price),
+  })),
+  "Site data must match the ten documented services",
+);

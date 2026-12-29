@@ -1,0 +1,29 @@
+---
+interface Props {
+  group: string;
+  items: { id: string; variant: string; priceIDR: number }[];
+}
+const { group, items } = Astro.props;
+const [name, detail] = group.replace(")", "").split(" (");
+function localize(variant: string) {
+  return variant
+    .replace(/cards?/, "kartu")
+    .replace("Question", "pertanyaan")
+    .replace("minutes", "menit");
+}
+---
+
+<article class="price-group">
+  <h3 lang="en">{name}</h3>{detail && <p lang="en">{detail}</p>}<ul>
+    {
+      items.map((item) => (
+        <li data-service={item.id}>
+          <>
+            <span>{localize(item.variant)}</span>
+            <strong>Rp{item.priceIDR.toLocaleString("id-ID")}</strong>
+          </>
+        </li>
+      ))
+    }
+  </ul>
+</article>

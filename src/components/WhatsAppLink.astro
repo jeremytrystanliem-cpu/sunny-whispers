@@ -1,0 +1,6 @@
+---
+import { site } from "../content/site";
+const { label = "Pesan via WhatsApp" } = Astro.props;
+---
+
+<a class="cta" href={site.whatsapp}>{label}</a>
