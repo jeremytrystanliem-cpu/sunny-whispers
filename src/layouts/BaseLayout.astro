@@ -5,8 +5,9 @@ const description =
   "Lihat layanan dan harga tarot reading Sunny Whispers dengan Wyspell Cat Deck. Pesan melalui WhatsApp dan bayar dengan QRIS.";
 const { title = "Sunny Whispers | Tarot Reading via WhatsApp" } = Astro.props;
 // Emit absolute social URLs only when the site origin is explicitly configured.
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const socialImage =
-  Astro.site && new URL("/sw-social-preview.jpg", Astro.site).href;
+  Astro.site && new URL(`${base}/sw-social-preview.jpg`, Astro.site).href;
 const imageAlt =
   "Sunny Whispers — ilustrasi kucing putih dengan latar merah muda dan biru";
 ---
@@ -19,7 +20,7 @@ const imageAlt =
       rel="icon"
       type="image/x-icon"
       sizes="16x16 32x32 48x48"
-      href="/favicon.ico"
+      href={`${base}/favicon.ico`}
     />
     {
       socialImage && (
