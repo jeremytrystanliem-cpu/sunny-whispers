@@ -28,8 +28,12 @@ import WhatsAppLink from "./WhatsAppLink.astro";
       button.setAttribute("aria-expanded", String(open));
     };
     const sync = () => {
+      const fromMenu = document.activeElement === button;
+      const fromNav = nav.contains(document.activeElement);
       button.hidden = mq.matches;
       set(mq.matches);
+      if (mq.matches && fromMenu) nav.querySelector("a")?.focus();
+      if (!mq.matches && fromNav) button.focus();
     };
     sync();
     mq.addEventListener("change", sync);
