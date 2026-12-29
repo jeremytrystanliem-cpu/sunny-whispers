@@ -1,54 +1,94 @@
 # Room 06 — Website Development
 
-**Status internal — tertahan di impor sumber.** Audit awal pada `29c15f4`
-yang sama di `feature/website-mvp` dan `develop`. Belum ada persetujuan
-desain atau rilis yang tercatat. Tidak ada deployment.
+**Pratinjau internal, 29 Desember 2026.** [Draft PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6)
+dari `feature/website-mvp` ke `develop`. Belum ada persetujuan client atau deployment.
 
-## Inventaris dan hasil
+## Perubahan dan sumber
 
-AGENTS.md, README, dokumen 00–05, CODEX_HANDOFF dan issue #1–#5 sudah
-ditinjau. Sepuluh file awal seluruhnya Markdown. Riwayat Git, workspace,
-GitHub Releases dan artefak Actions tidak menyediakan ZIP yang diminta
-[handoff](CODEX_HANDOFF.md). Tidak ada aplikasi Astro, manifest, lockfile,
-workflow lama, aset atau suite tes yang dapat diaudit.
+Audit awal `29c15f4` menemukan dokumen saja. Pada `57972f2` pemeriksaan
+baseline tersedia dan CI berhenti karena manifest belum ada. Hasil di bawah
+menggantikan status awal tersebut dan catatan v0.1 dari ZIP.
 
-| Pemeriksaan lokal | Hasil | Bukti dan batas |
-| --- | --- | --- |
-| Node | Lulus | v22.16.0 sesuai README dan .nvmrc |
-| `node scripts/check-baseline.mjs` | Lulus | S01–S10 cocok dengan tabel Room 04 untuk nama, varian dan rupiah. T-01–T-40 berstatus HOLD. |
-| Uji negatif pada salinan sementara | Lulus | Perubahan harga S04 dan perubahan status T-40 masing-masing memicu kegagalan. |
-| `actionlint .github/workflows/ci.yml` | Lulus | actionlint 1.7.7. Hanya validasi workflow. |
-| Prasyarat CI | Gagal | Langkah shell keluar dengan kode 1 karena package.json tidak tersedia. |
-| Instalasi dan pemeriksaan aplikasi | Belum dijalankan | Pembuatan lockfile, npm ci, validate:content, astro check, lint, format:check, build dan audit dependensi memerlukan sumber asli. |
-| QA situs dan AC-01–10 | Belum dijalankan | Belum ada HTML, dist atau server untuk Playwright, axe, keyboard, pembaca layar, Lighthouse, CSP dan audit privasi. |
+- `6ebdf8d` mengimpor sumber asli dari `sunny-whispers-source.zip` ke root.
+  README dan laporan diselaraskan dengan repo. AGENTS.md, dokumen 00–05,
+  handoff dan pemeriksaan baseline dipertahankan. CI memakai hak baca,
+  npm ci, validasi konten, pemeriksaan statis, build, Playwright dan npm audit.
+- Node 24.22.3 menggantikan pin 22.16.0 karena undici 8 membutuhkan
+  setidaknya 22.19.0. Astro 7.5.4 dan lockfile menggantikan dependensi
+  sementara ZIP. Override css-select dan css-what dibatasi pada SVGO
+  untuk mengatasi advisori transitif. Evaluasi ulang saat memperbarui SVGO.
+- Halaman statis, TypeScript strict, token CSS, dua font Latin WOFF2 lokal
+  beserta lisensi OFL. Modul menu eksternal agar CSP tetap ketat.
+  Tidak ada backend, form transaksi, pelacak atau penyimpanan pelanggan.
 
-Workflow baru menjalankan pemeriksaan saat PR ke develop, push ke develop
-atau pemicu manual. Cocokkan skrip README dengan manifest setelah impor.
-Pastikan test:e2e menjalankan axe pada halaman dan menu terbuka serta
-menguji ketiga browser. Pemasangan browser saja tidak membuktikan cakupan.
+## Perbandingan visual
 
-## Backlog berdasarkan issue
+Acuan berupa tiga gambar Figma dari pengguna. Perbandingan manual dengan
+hasil Chromium 156, tanpa klaim kesamaan piksel atau persetujuan desain.
 
-1. **#1 — P0.** Periksa ZIP asli di luar checkout untuk data privat, kredensial,
-   artefak dan izin aset. Impor sumber yang aman, rekonsiliasi workflow,
-   buat package-lock.json dari manifest asli, jalankan npm ci dan seluruh
-   pemeriksaan. Catat hasil per browser dan commit sebelum meminta review.
-2. **#2 — Visual.** [Figma](https://www.figma.com/design/wJoE4YRhNbTBOdt8yjppL0)
-   mengembalikan HTTP 403. Perlu akses atau ekspor frame 4:80 (375 px),
-   4:169 (768 px), 4:255 (1440 px). Menurut [Room 05 §17](05_SOFTWARE_ARCHITECTURE.md),
-   bandingkan lebar isi desktop 1136 px dengan section Figma 1200 px
-   dan crop 4:3 dengan placeholder. Verifikasi logo asli, hak ilustrasi,
-   font, favicon dan OG. Review visual dan keputusan desain masih terbuka.
-3. **#3 — Konten.** Kecocokan transkripsi belum memastikan harga berlaku.
-   Cocokkan dengan poster terkini. Tahan kedua deskripsi Love Package
-   yang berbeda di Room 03 dan 04. Hilangkan bagian dan tautan testimoni
-   sampai ada kutipan anonim berizin. FR-06 tetap memerlukan konten
-   terverifikasi atau pengecualian tertulis sebelum rilis penuh.
-4. **#4 — QA.** Uji Chromium, Firefox, WebKit, mobile 375/390, reflow 320,
-   breakpoint 768 dan 1024 ±1, desktop 1440, zoom 200%, fokus/Escape,
-   anchor dan navigasi tanpa JS. Periksa href WA/X tanpa mengirim pesan,
-   QRIS, nomor cadangan, 404, request, metadata, penyimpanan, header
-   dan ukuran transfer. Catat median tiga uji Lighthouse mobile.
-5. **#5 — Rilis.** Konfirmasi domain sebelum canonical dan sitemap.
-   Pratinjau perlu pembatasan akses dan noindex. Tinjau log hosting,
-   HTTPS, rollback, bukti izin dan persetujuan client secara terpisah.
+| Tangkapan layar | Hasil pengamatan |
+| --- | --- |
+| [Mobile 375 × 2465](review/mobile.png) | Menu disclosure, CTA hero selebar konten, ilustrasi setelah teks, harga satu kolom. |
+| [Tablet 768 × 1989](review/tablet.png) | Navigasi inline, tanpa CTA header, hero dan harga dua kolom. |
+| [Desktop 1440 × 2249](review/desktop.png) | CTA header, hero dua kolom, panel harga biru, penutup cream dan kontak bertumpuk. |
+
+Pada desktop, lebar isi 1200 px mengikuti gambar yang diberikan, berbeda
+dari usulan 1136 px di Room 05 §17. Posisi pemenggalan judul dan tinggi
+halaman berbeda. Teks pada bidang pink digelapkan untuk kontras.
+Nama brand berupa teks. Bidang ilustrasi berlabel khusus pratinjau.
+Tautan Kontak menggantikan Testimoni selama izin belum ada. Deskripsi
+Love Package ditahan dan catatan konfirmasi harga ditambahkan.
+
+## Bukti pengujian lokal
+
+Debian 13, Node 24.22.3, npm 11.19.1, Chromium 156.0.8078.79.
+Perintah reproduksi ada di [README](../README.md).
+
+| Pemeriksaan | Hasil |
+| --- | --- |
+| npm ci dan npm audit | Instalasi bersih berhasil, 0 kerentanan yang dilaporkan. |
+| validate:content | 10 layanan cocok dengan tabel 03 dan 04, ID unik, harga integer positif, WA/X sesuai, 40 entri HOLD. |
+| astro check | 17 file, 0 error, 0 peringatan, 0 hint. |
+| ESLint, Prettier, actionlint | Lulus. |
+| astro build | Lulus, index.html dan 404.html. |
+| Playwright lokal | 26/26 lulus pada Chromium desktop dan emulasi mobile. CDN Playwright mengembalikan 403 sehingga memakai Chromium sistem. |
+| axe | Tidak terdeteksi pelanggaran pada beranda, menu terbuka dan 404 di kedua profil Chromium. |
+| Layout | Tidak ada overflow halaman pada 320, 375, 767, 768, 769, 1023, 1024, 1025 dan 1440 px. Uji tambahan ukuran font root 200% dan jarak teks diperbesar pada 320, 812 landscape, 768 dan 1440 px juga tidak menunjukkan overflow halaman. |
+| Navigasi | Enter, Escape, fokus kembali, skip link, anchor, navigasi tanpa JS, pemulihan 404, sepuluh harga dan href WA/X lulus. Tidak mengirim pesan. |
+| Privasi | Tidak ada request pihak ketiga pada pemuatan beranda, cookie atau entri Web Storage. Inspeksi dist tidak menemukan source map atau data testimoni. Header beranda lokal mencakup CSP, no-referrer, nosniff, Permissions-Policy dan noindex. Uji ulang header 404 di hosting. |
+
+### GitHub Actions
+
+[Run 52527921428](https://github.com/jeremytrystanliem-cpu/sunny-whispers/actions/runs/52527921428)
+pada `6ebdf8d` lulus, termasuk instalasi tiga engine, test:e2e dan audit.
+Playwright --list menemukan 65 tes dalam lima profil (Chromium, Firefox,
+WebKit, Chromium mobile 375 dan WebKit mobile 390). Status tiap langkah
+diverifikasi melalui API GitHub. Unduhan log mentah ditolak (403), sehingga
+jumlah tersebut berasal dari inventaris lokal.
+
+### Performa dan SEO
+
+Lighthouse 12.8.2 mobile pada build statis lokal, tiga pengukuran.
+Skor performa 100/100/100, LCP 1,40/1,53/1,36 detik (median 1,40),
+CLS 0 pada ketiganya. Transfer 79.820 byte. Ukuran berkas JS 502 byte,
+CSS 6.572 byte, font 71.284 byte. Ulangi setelah ilustrasi tersedia.
+Belum ada data lapangan p75 atau INP.
+
+Aksesibilitas 100, praktik terbaik 96 (favicon.ico 404), SEO 63
+(noindex disengaja). Metadata bahasa, judul, deskripsi dan Open Graph
+teks tersedia. Akses pratinjau tetap memerlukan kontrol hosting.
+
+## Backlog dan penerimaan
+
+- #1 — Impor dan lockfile tersedia. Jalankan ulang CI setiap perubahan.
+- #2 — AC-01/09. Verifikasi hak logo, ilustrasi, favicon dan OG, tinjau crop,
+  font, anonimitas visual, kesesuaian Figma dan approval desain.
+- #3 — AC-02/06. Validasi harga berlaku terhadap poster terbaru dan putuskan
+  deskripsi Love Package. Hanya publikasikan kutipan anonim berizin.
+  FR-06 memerlukan bukti izin atau pengecualian tertulis sebelum rilis penuh.
+- #4 — AC-03/04/05/07/08. Reading dan konfirmasi QRIS via WhatsApp,
+  nomor cadangan dan tautan X tersedia. Uji profil eksternal, perangkat
+  Android/iOS nyata, pembaca layar dan zoom browser manual masih diperlukan.
+- #5 — AC-10. Konfirmasi domain sebelum canonical dan sitemap. Verifikasi
+  HTTPS, seluruh header, retensi log, akses privat, rollback, persetujuan
+  konten dan otorisasi rilis. Jangan rilis placeholder.
