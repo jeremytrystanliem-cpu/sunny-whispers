@@ -1,8 +1,9 @@
 ---
 import "../styles/tokens.css";
 import "../styles/global.css";
-const description =
-  "Lihat layanan dan harga tarot reading Sunny Whispers dengan Wyspell Cat Deck. Pesan melalui WhatsApp dan bayar dengan QRIS.";
+const description = import.meta.env.BASE_URL.startsWith("/sunny-whispers")
+  ? "Preview desain Sunny Whispers untuk review visual, tanpa transaksi."
+  : "Lihat layanan dan harga tarot reading Sunny Whispers dengan Wyspell Cat Deck. Pesan melalui WhatsApp dan bayar dengan QRIS.";
 const { title = "Sunny Whispers | Tarot Reading via WhatsApp" } = Astro.props;
 // Emit absolute social URLs only when the site origin is explicitly configured.
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
