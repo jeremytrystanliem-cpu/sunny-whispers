@@ -246,3 +246,7 @@ canonical, sitemap, OG, redirect, header halaman dan 404 pada host tujuan.
 Pertahankan noindex dan draft sampai gate terpenuhi. Ulangi pengujian
 setelah perubahan konten, konfigurasi atau aset, termasuk verifikasi
 penarikan testimoni pada cache dan versi rollback.
+
+## Room 08 follow-up — client-ready delivery
+
+Audit baseline e39f2f14, Website checks run 52581996805 succeeded. FAQ added to both variants and regression assertions added. Historical Room 07 Lighthouse and test counts are not new results. Current regression, fresh Lighthouse, live smoke, real-device UAT, testimonial permission and asset rights gates remain open. See 08_DEPLOYMENT_MAINTENANCE.md. No official launch or merge.
