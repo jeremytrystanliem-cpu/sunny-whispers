@@ -10,12 +10,20 @@ on:
         default: false
 permissions:
   contents: read
+concurrency:
+  group: sunny-whispers-pages-preview
+  cancel-in-progress: false
 jobs:
   validate:
     if: github.ref == 'refs/heads/feature/website-mvp'
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v6
         with:
           node-version-file: .nvmrc
@@ -30,6 +38,10 @@ jobs:
       - run: npm run test:e2e -- --reporter=github,line
       - run: npm audit --audit-level=high
       - run: npm run build
+        env:
+          PAGES_PREVIEW: "1"
+      - name: Regression test Pages variant
+        run: npm run test:e2e -- --reporter=github,line
         env:
           PAGES_PREVIEW: "1"
       - name: Validate preview artifact
@@ -47,6 +59,8 @@ jobs:
                       if key not in a: continue
                       values = [v.strip().split()[0] for v in a[key].split(",")] if key == "srcset" else [a[key]]
                       for value in values:
+                          if key == "href":
+                              assert not value.startswith(("http:", "https:", "//", "mailto:", "tel:", "javascript:")), value
                           if value.startswith("/"):
                               assert value.startswith(prefix), value
                               path = root / urlsplit(value).path.removeprefix(prefix)
@@ -58,9 +72,15 @@ jobs:
               Check().feed(html)
           home = (root / "index.html").read_text()
           assert "Preview desain Sunny Whispers" in home
+          assert "bukan penawaran layanan" in home
+          assert "Pembayaran QRIS" not in home
+          assert "Pemesanan dan sesi reading dilakukan melalui WhatsApp" not in home
+          assert "aria-disabled=\"true\"" in home
+          assert "<form" not in home and "<iframe" not in home
           for forbidden in ("wa.me/", "x.com/sunnywhispers8", "6287717326491", "@sunnywhispers8"):
               assert forbidden not in home, forbidden
           assert not (root / "docs").exists()
+          assert not (root / "src").exists()
           assert not any(p.suffix == ".map" for p in root.rglob("*"))
           PY
       - uses: actions/upload-artifact@v4
@@ -69,12 +89,12 @@ jobs:
           path: dist
           retention-days: 7
       - name: Upload Pages artifact
-        if: github.event_name == 'workflow_dispatch' && inputs.publish
+        if: (github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-pages-preview]'))
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
   deploy:
-    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.ref == 'refs/heads/feature/website-mvp'
+    if: github.ref == 'refs/heads/feature/website-mvp' && ((github.event_name == 'workflow_dispatch' && inputs.publish) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[publish-pages-preview]')))
     needs: validate
     runs-on: ubuntu-latest
     permissions:

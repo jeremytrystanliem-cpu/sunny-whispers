@@ -2,20 +2,24 @@
 import { site } from "../content/site";
 import { testimonials } from "../content/testimonials";
 import WhatsAppLink from "./WhatsAppLink.astro";
+const visualReview = import.meta.env.BASE_URL.startsWith("/sunny-whispers");
 ---
 
 <header class="container header">
-  <a class="brand" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/"}>{site.brand}</a><button
-    id="menu"
-    hidden
-    aria-expanded="false"
-    aria-controls="nav"
-  >
+  <a class="brand" href={import.meta.env.BASE_URL.replace(/\/$/, "") + "/"}>
+    {site.brand}
+  </a><button id="menu" hidden aria-expanded="false" aria-controls="nav">
     Menu <span aria-hidden="true">☰</span>
   </button><nav id="nav" aria-label="Navigasi utama">
     <a href="#tentang">Tentang</a><a href="#layanan">Layanan</a>{
-      testimonials.length > 0 && <a href="#testimoni">Testimoni</a>
-    }<a href="#cara-pesan">Cara pesan</a><a href="#kontak">Kontak</a>
+      !visualReview && testimonials.length > 0 && (
+        <a href="#testimoni">Testimoni</a>
+      )
+    }<a href="#cara-pesan">{visualReview ? "Contoh alur" : "Cara pesan"}</a><a
+      href="#kontak"
+    >
+      Kontak
+    </a>
   </nav><WhatsAppLink />
 </header>
 <script>

@@ -10,23 +10,27 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <BaseLayout>
-  {
-    visualReview && (
-      <p class="container" role="note">
-        Preview desain Sunny Whispers — pemesanan dan pembayaran tidak tersedia.
-      </p>
-    )
-  }
   <Header />
   <main id="main" tabindex="-1">
+    {
+      visualReview && (
+        <p class="container" role="note">
+          Preview desain Sunny Whispers — hanya untuk review visual; bukan
+          penawaran layanan. Pemesanan dan pembayaran tidak tersedia.
+        </p>
+      )
+    }
     <section class="container section hero">
       <div>
         <p class="eyebrow">Tarot reading</p>
         <h1>Sebuah ruang kecil untuk merenung lewat tarot.</h1>
 
         <p>
-          Kenali layanan tarot reading Sunny Whispers. Pemesanan dan sesi
-          reading dilakukan melalui WhatsApp.
+          {
+            visualReview
+              ? "Contoh desain halaman pengenalan layanan tarot reading."
+              : "Kenali layanan tarot reading Sunny Whispers. Pemesanan dan sesi reading dilakukan melalui WhatsApp."
+          }
         </p>
         <div class="actions">
           <WhatsAppLink /><a href="#layanan">Lihat layanan &amp; harga</a>
@@ -52,20 +56,28 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </section>
     <Services />{!visualReview && <Testimonials />}
     <section id="cara-pesan" class="container section">
-      <h2>Cara pesan</h2>
+      <h2>{visualReview ? "Contoh alur" : "Cara pesan"}</h2>
       <p>
-        {visualReview
-          ? "Bagian ini merupakan contoh tampilan alur pemesanan."
-          : "Pilih layanan, lalu hubungi Sunny Whispers melalui WhatsApp untuk membicarakan pesananmu."}
+        {
+          visualReview
+            ? "Bagian ini merupakan contoh tampilan alur pemesanan."
+            : "Pilih layanan, lalu hubungi Sunny Whispers melalui WhatsApp untuk membicarakan pesananmu."
+        }
       </p>
-      <h3>Pembayaran QRIS</h3>
-      <p>{visualReview
-          ? "Pembayaran dinonaktifkan pada preview desain."
-          : "Bayar dengan QRIS dan konfirmasikan pembayaran melalui WhatsApp."}</p>
+      <h3>{visualReview ? "Contoh pembayaran" : "Pembayaran QRIS"}</h3>
+      <p>
+        {
+          visualReview
+            ? "Pembayaran dinonaktifkan pada preview desain."
+            : "Bayar dengan QRIS dan konfirmasikan pembayaran melalui WhatsApp."
+        }
+      </p>
     </section>
     <section class="container section">
       <div class="closing">
-        <h2>Ada yang ingin ditanyakan?</h2><WhatsAppLink />
+        <h2>
+          {visualReview ? "Contoh penutup" : "Ada yang ingin ditanyakan?"}
+        </h2><WhatsAppLink />
       </div>
     </section>
   </main>

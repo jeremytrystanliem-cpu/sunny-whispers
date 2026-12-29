@@ -89,3 +89,7 @@ SEO karena noindex yang disengaja. Hasil lab tidak mengukur INP lapangan.
 - Setelah domain resmi tersedia, tetapkan Astro site, periksa kartu sosial,
   canonical, sitemap, HTTPS, header, privasi log dan pembatasan akses.
   Pertahankan noindex untuk pratinjau. Rilis memerlukan persetujuan terpisah.
+
+### Pages visual review follow-up (30 Dec 2026 WIB)
+
+Fixed the four Prettier failures in the baseline; refined the Pages-only copy and disabled controls and added dedicated prefixed-path regression checks. The normal build retains the original requirements. See Room 08 for deployment gating and verified checks; hosted browser tests and live smoke tests are pending.
