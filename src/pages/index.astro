@@ -15,8 +15,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     {
       visualReview && (
         <p class="container" role="note">
-          Preview desain Sunny Whispers — hanya untuk review visual; bukan
-          penawaran layanan. Pemesanan dan pembayaran tidak tersedia.
+          Preview desain Sunny Whispers — bukan penawaran layanan.
+          Pemesanan dan pembayaran tidak tersedia di halaman ini.
         </p>
       )
     }
@@ -28,7 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <p>
           {
             visualReview
-              ? "Contoh desain halaman pengenalan layanan tarot reading."
+              ? "Kenali dunia tarot Sunny Whispers dan temukan ruang untuk melihat ceritamu dari sudut pandang lain."
               : "Kenali layanan tarot reading Sunny Whispers. Pemesanan dan sesi reading dilakukan melalui WhatsApp."
           }
         </p>
@@ -56,24 +56,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </section>
     <Services />{!visualReview && <Testimonials />}
     <section id="cara-pesan" class="container section">
-      <h2>{visualReview ? "Contoh alur" : "Cara pesan"}</h2>
+      <h2>Cara pesan</h2>
       <p>
         {
           visualReview
-            ? "Bagian ini merupakan contoh tampilan alur pemesanan."
+            ? "Pilih jenis reading yang sesuai dengan pertanyaan atau cerita yang ingin kamu refleksikan."
             : "Pilih layanan, lalu hubungi Sunny Whispers melalui WhatsApp untuk membicarakan pesananmu."
         }
       </p>
-      <h3>{visualReview ? "Contoh pembayaran" : "Pembayaran QRIS"}</h3>
+      <h3>{visualReview ? "Informasi pembayaran" : "Pembayaran QRIS"}</h3>
       <p>
         {
           visualReview
-            ? "Pembayaran dinonaktifkan pada preview desain."
+            ? "Halaman review ini tidak menerima pembayaran."
             : "Bayar dengan QRIS dan konfirmasikan pembayaran melalui WhatsApp."
         }
       </p>
     </section>
-    <section id="faq" class="container section">
+    <section id="faq" class="container section faq">
       <h2>Pertanyaan umum</h2>
       <h3>Deck apa yang digunakan?</h3>
       <p>Sunny Whispers menggunakan Wyspell Cat Deck.</p>
@@ -97,7 +97,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <section class="container section">
       <div class="closing">
         <h2>
-          {visualReview ? "Contoh penutup" : "Ada yang ingin ditanyakan?"}
+          Ada yang ingin ditanyakan?
         </h2><WhatsAppLink />
       </div>
     </section>
@@ -108,7 +108,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <address>
         {
           visualReview ? (
-            <span>Kontak dinonaktifkan pada preview.</span>
+            <span>Tarot reading dengan Wyspell Cat Deck.</span>
           ) : (
             <>
               <a href={site.whatsapp}>WhatsApp: {site.phone}</a>
