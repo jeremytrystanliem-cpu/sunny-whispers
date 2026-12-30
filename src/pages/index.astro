@@ -15,8 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     {
       visualReview && (
         <p class="container" role="note">
-          Preview desain Sunny Whispers — bukan penawaran layanan. Pemesanan
-          dan pembayaran tidak tersedia di halaman ini.
+          {"Preview desain Sunny Whispers — bukan penawaran layanan. Pemesanan dan pembayaran tidak tersedia di halaman ini."}
         </p>
       )
     }
@@ -50,8 +49,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <section id="tentang" class="container section">
       <h2>Tentang Sunny Whispers</h2>
       <p>
-        Sunny Whispers menggunakan {site.deck} untuk menemani kamu melihat pertanyaan
-        dan cerita dari sudut pandang lain.
+        Sunny Whispers menggunakan {site.deck} untuk menemani kamu melihat
+        pertanyaan dan cerita dari sudut pandang lain.
       </p>
     </section>
     <Services />{!visualReview && <Testimonials />}
