@@ -455,3 +455,48 @@ address a {
     align-items: start;
   }
 }
+
+/* Distinct editorial chapters, with soft brand surfaces instead of hard boxes. */
+.chapter {
+  padding-block: clamp(2.5rem, 6vw, 5rem);
+  border-radius: 0;
+}
+.chapter-about {
+  background: var(--sw-cream);
+}
+.chapter-about .deck-feature {
+  background: var(--sw-bg);
+}
+.chapter-services {
+  padding-bottom: 0;
+}
+.chapter-services > .section:first-child {
+  margin-top: 0;
+}
+.chapter-testimonials {
+  background: var(--sw-cream);
+}
+.chapter-testimonials .quotes {
+  margin-top: 24px;
+}
+.testimonial {
+  background: var(--sw-bg);
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  min-width: 0;
+}
+.quote-mark {
+  font: 600 3rem/1 var(--sw-font-heading);
+  color: var(--sw-heading);
+}
+.testimonial figcaption {
+  border-top: 1px solid var(--sw-border);
+  padding-top: 12px;
+  font-size: 0.875rem;
+}
+.chapter-process,
+.chapter-faq {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  border-top: 1px solid var(--sw-border);
+}
