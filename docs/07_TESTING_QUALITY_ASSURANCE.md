@@ -1,5 +1,9 @@
 # Room 07 — Testing & Quality Assurance
 
+## Pembaruan arsip dan foto sesi
+
+Tes galeri kini menggunakan tiga foto asli. Tes mencakup filter, dialog, keyboard, pengembalian fokus, axe dan decoding gambar. Periksa hasil revisi terkini di [PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6). Pengukuran b529e2f di bawah mendahului integrasi screenshot.
+
 ## Kandidat tinjauan klien · 30 Desember 2026
 
 Revisi aplikasi b529e2f. Node 24.22.3. npm ci, validasi konten, Astro check (0 error, warning atau hint), ESLint, Prettier, build statis dan npm audit (0 kerentanan) lulus. [Website checks](https://github.com/jeremytrystanliem-cpu/sunny-whispers/actions/runs/52693234097) melaporkan 130 uji lulus di Chromium, Firefox, WebKit, emulasi Chrome mobile dan Safari mobile.

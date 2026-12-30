@@ -80,6 +80,7 @@ jobs:
           for forbidden in ("wa.me/", "x.com/sunnywhispers8", "6287717326491", "@sunnywhispers8"):
               assert forbidden not in home, forbidden
           assert not (root / "docs").exists()
+          assert not (root / "feedback").exists()
           assert not (root / "src").exists()
           assert not any(p.suffix == ".map" for p in root.rglob("*"))
           PY

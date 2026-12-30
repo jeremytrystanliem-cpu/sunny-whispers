@@ -10,7 +10,7 @@ const ordered = [...cards].sort(
 {
   cards.length > 0 && (
     <section id="deck">
-      <h3>Jelajahi Wyspell Cat Deck</h3>
+      <h3>Kartu dari sesi Sunny Whispers</h3>
       <label>
         Kelompok kartu{" "}
         <select id="suit">
@@ -20,7 +20,7 @@ const ordered = [...cards].sort(
           ))}
         </select>
       </label>
-      <div class="testimonial-controls">
+      <div class="testimonial-controls" hidden>
         <>
           <button data-back aria-label="Kartu sebelumnya">
             ←
@@ -82,12 +82,24 @@ const ordered = [...cards].sort(
           show(face);
         }),
     );
+    const controls = deck.querySelector<HTMLElement>(".testimonial-controls")!;
+    function syncControls() {
+      const expanded = rail.classList.contains("expanded");
+      controls.hidden = !expanded && rail.scrollWidth <= rail.clientWidth + 1;
+      const items = faces.filter((f) => !f.hidden);
+      modal
+        .querySelectorAll<HTMLButtonElement>("[data-forward],[data-back]")
+        .forEach((btn) => (btn.hidden = items.length < 2));
+    }
+    new ResizeObserver(syncControls).observe(rail);
+    syncControls();
     filter.onchange = () => {
       faces.forEach(
         (face) =>
           (face.hidden = !!filter.value && face.dataset.suit !== filter.value),
       );
       rail.scrollLeft = 0;
+      syncControls();
     };
     modal.querySelector("button")!.onclick = () => modal.close();
     function step(delta: number) {
@@ -111,6 +123,7 @@ const ordered = [...cards].sort(
     expand.onclick = () => {
       const open = rail.classList.toggle("expanded");
       expand.setAttribute("aria-expanded", String(open));
+      syncControls();
       expand.textContent = open ? "Ringkas" : "Lihat semua";
       deck
         .querySelectorAll<HTMLElement>(

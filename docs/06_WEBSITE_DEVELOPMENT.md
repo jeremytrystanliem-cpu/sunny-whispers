@@ -1,5 +1,9 @@
 # Room 06 — Website Development
 
+## Pembaruan arsip dan foto sesi
+
+Testimoni kini menampilkan 25 potongan screenshot asli yang sudah diperiksa, tanpa blok kutipan ketik ulang. Tautan gambar tetap berfungsi tanpa JavaScript. Dialog memakai Escape dan mengembalikan fokus. Tiga foto muka kartu dari poster sesi tersedia dengan filter, navigasi dan pembesaran. Lihat [asal aset](03_ASSETS_CONTENT.md) dan [hasil visual](rc/).
+
 ## Kandidat tinjauan klien · 30 Desember 2026
 
 Implementasi b529e2f melanjutkan 9461fdf. Navbar, bagian tentang, harga, kalkulator, testimoni, panduan empat langkah dan FAQ sudah terintegrasi. Sepuluh harga dan deskripsi Inggris Love Package dipertahankan. Tautan WhatsApp memakai pesan sesuai konteks. Prettier dijalankan pada kode aktual. Uji baru mencakup semua kombinasi, pratinjau, reset, kutipan, FAQ dan mekanisme galeri. Lihat 03 untuk batas verifikasi konten, 07 untuk hasil dan 08 untuk hosting.

@@ -1,5 +1,9 @@
 # Room 08 — Temporary preview preparation
 
+## Pembaruan arsip dan foto sesi
+
+Host tinjauan dari pemilik adalah https://sunny-whispers.jeremytrystanliem.workers.dev/. Workflow PR cabang fitur menjalankan scripts/check-workers.mjs setelah build untuk memeriksa bundle, media, HTTPS, header, noindex, navigasi, kalkulator, dialog dan 404 tanpa mengirim pesanan. Gunakan hasil langkah smoke test pada SHA terbaru. Pages mengecualikan folder feedback.
+
 ## Kandidat tinjauan klien · 30 Desember 2026
 
 Target tinjauan fungsional adalah Workers Free dari feature/website-mvp di root, Node 24.22.3, npm run build tanpa PAGES_PREVIEW, npx wrangler deploy melalui integrasi pemilik. wrangler.jsonc menyajikan dist dengan 404-page. GitHub melaporkan Workers Builds sukses untuk b529e2f dengan versi 53c376b6-f37b-4492-9ac0-8f4d6ed67159. Hasil build tidak membuktikan URL aktif. Host workers.dev tidak ditemukan dalam hasil integrasi atau repositori. Cocokkan versi aktif dan uji HTTPS, CSP, noindex, 404, aset, tautan dan pesanan pada host sebenarnya sebelum serah terima. Untuk rollback pilih versi terverifikasi sebelumnya di Workers.

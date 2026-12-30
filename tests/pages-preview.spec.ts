@@ -34,6 +34,7 @@ test("Pages design preview is nontransactional and loads assets", async ({
   await expect(page.locator("body")).not.toContainText(
     /6287717326491|877-1732-6491|@sunnywhispers8|Pembayaran QRIS/,
   );
+  await page.locator("#faces").scrollIntoViewIfNeeded();
   await page.locator(".lockup").scrollIntoViewIfNeeded();
   await expect
     .poll(() =>

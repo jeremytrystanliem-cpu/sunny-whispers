@@ -477,18 +477,50 @@ address a {
 .testimonial {
   background: var(--sw-bg);
   display: grid;
-  align-content: start;
-  gap: 12px;
+  grid-template-rows: 1fr auto;
+  gap: 16px;
   min-width: 0;
+  padding: 16px;
 }
-.quote-mark {
-  font: 600 3rem/1 var(--sw-font-heading);
-  color: var(--sw-heading);
+.testimonial a {
+  display: grid;
+  place-items: center;
+  min-height: 130px;
+  cursor: zoom-in;
+  background: var(--sw-bg);
+  border-radius: 12px;
+}
+.testimonial img,
+#story img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #232323;
+  color: white;
 }
 .testimonial figcaption {
-  border-top: 1px solid var(--sw-border);
-  padding-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--sw-peach);
+  padding-top: 10px;
   font-size: 0.875rem;
+}
+.testimonial figcaption span {
+  color: var(--sw-blue);
+  font-size: 1.25rem;
+}
+#story button {
+  display: block;
+  margin: 0 0 1rem auto;
+}
+#story img {
+  max-height: 70vh;
+  object-fit: contain;
+}
+#story {
+  width: fit-content;
 }
 .chapter-process,
 .chapter-faq {
@@ -674,4 +706,41 @@ dialog::backdrop {
   button {
     transition: background-color 0.2s;
   }
+}
+.testimonial img {
+  max-height: 165px;
+  object-fit: contain;
+  background: transparent;
+  color: var(--sw-text);
+}
+#faces {
+  margin-top: 1.25rem;
+}
+#faces a {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  font: 600 1.2rem var(--sw-font-heading);
+  text-decoration: none;
+}
+#faces a img {
+  height: 160px;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 6px 12px #783f3824;
+}
+#deck dialog {
+  text-align: center;
+}
+#deck dialog img {
+  height: min(43vh, 288px);
+  width: auto;
+  margin: 1rem auto;
+  border-radius: 8px;
+}
+#deck dialog button {
+  margin: 4px;
+}
+#face-name {
+  margin-top: 12px;
 }

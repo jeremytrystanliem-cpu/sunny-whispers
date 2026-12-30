@@ -53,7 +53,7 @@ test("rendered prices, channels and privacy", async ({ page, baseURL }) => {
     );
   await expect(page.locator('form,iframe,[href*="instagram"]')).toHaveCount(0);
   await expect(page.locator("#testimoni")).toBeVisible();
-  await expect(page.locator("#testimoni [data-testimonial]")).toHaveCount(16);
+  await expect(page.locator("#testimoni [data-testimonial]")).toHaveCount(25);
   await expect(page.locator("meta[name=robots]")).toHaveAttribute(
     "content",
     "noindex, nofollow",
@@ -146,7 +146,12 @@ test("poster artwork, favicon and social preview load", async ({
     )
     .toBe(true);
   await page.evaluate(() =>
-    Promise.all(Array.from(document.images, (img) => img.decode())),
+    Promise.all(
+      Array.from(document.images, (img) => {
+        img.loading = "eager";
+        return img.decode();
+      }),
+    ),
   );
   expect(
     await hero.evaluate((img: HTMLImageElement) => img.currentSrc),

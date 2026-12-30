@@ -40,3 +40,7 @@ jobs:
       - run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - run: npm run test:e2e -- --reporter=github,line
       - run: npm audit --audit-level=high
+      - name: Smoke test Workers review after the feature build
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/website-mvp' && github.event.pull_request.head.repo.full_name == github.repository
+        timeout-minutes: 4
+        run: node scripts/check-workers.mjs

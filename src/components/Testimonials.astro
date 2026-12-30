@@ -6,11 +6,11 @@ import { testimonials } from "../content/testimonials";
   testimonials.length > 0 && (
     <section id="testimoni" class="section chapter chapter-testimonials">
       <div class="container">
-        <p class="eyebrow">Cerita mereka</p>
-        <h2>Cerita dari pelanggan Sunny Whispers</h2>
+        <p class="eyebrow">Testimoni</p>
+        <h2>Cerita dari pelanggan</h2>
         <p>
-          Pengalaman pelanggan yang dibagikan dengan izin dan tanpa identitas
-          pribadi.
+          Cuplikan pesan asli yang dibagikan dengan izin. Ketuk gambar untuk
+          memperbesar.
         </p>
         <div class="testimonial-controls" hidden>
           <>
@@ -43,15 +43,30 @@ import { testimonials } from "../content/testimonials";
         >
           {testimonials.map((t) => (
             <figure class="testimonial" data-testimonial={t.id}>
-              <span class="quote-mark" aria-hidden="true">
-                “
-              </span>
-              <blockquote>{t.quote}</blockquote>
-              {t.attribution && <figcaption>{t.attribution}</figcaption>}
+              <a href={"/feedback/" + t.id + ".webp"} aria-haspopup="dialog">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width={t.width}
+                  height={t.height}
+                  src={"/feedback/" + t.id + ".webp"}
+                  alt={t.quote}
+                />
+              </a>
+              <figcaption>
+                {t.attribution}
+                <span aria-hidden="true">↗</span>
+              </figcaption>
             </figure>
           ))}
         </div>
       </div>
+      <dialog id="story" aria-label="Pesan pelanggan">
+        <>
+          <button type="button">Tutup</button>
+          <div class="story-content" />
+        </>
+      </dialog>
     </section>
   )
 }
@@ -63,6 +78,20 @@ import { testimonials } from "../content/testimonials";
   const prev = document.querySelector<HTMLButtonElement>("#quote-prev");
   const next = document.querySelector<HTMLButtonElement>("#quote-next");
   if (track && controls && prev && next) {
+    const dialog = document.querySelector<HTMLDialogElement>("#story")!;
+    dialog.querySelector("button")!.onclick = () => dialog.close();
+    track.querySelectorAll("a").forEach((link) => {
+      link.onclick = (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const image = link
+          .querySelector("img")!
+          .cloneNode() as HTMLImageElement;
+        image.loading = "eager";
+        dialog.querySelector(".story-content")!.replaceChildren(image);
+        dialog.showModal();
+      };
+    });
     controls.hidden = false;
     const toggle = document.querySelector<HTMLButtonElement>("#all")!;
     const indicator = document.querySelector<HTMLElement>("#position")!;

@@ -75,7 +75,7 @@ test("pricelist, 28 booking combinations, exact preview and reset", async ({
 test("browse stories and FAQ without autoplay", async ({ page }) => {
   await page.goto("/");
   await page.locator("#quote-next").click();
-  await expect(page.locator("#position")).toHaveText(/^2.*16$/);
+  await expect(page.locator("#position")).toHaveText(/^2.*25$/);
   await page.locator("#quote-prev").click();
   await expect(page.locator("#quote-prev")).toBeDisabled();
   await page.locator("#all").click();
@@ -92,4 +92,22 @@ test("browse stories and FAQ without autoplay", async ({ page }) => {
   await summary.focus();
   await page.keyboard.press("Enter");
   await expect(page.locator("#faq details[open]")).toHaveCount(1);
+});
+test("anonymous screenshots open, close and retain focus", async ({ page }) => {
+  await page.goto("/");
+  const first = page.locator(".testimonial a").first();
+  await first.focus();
+  await page.keyboard.press("Enter");
+  const dialog = page.locator("#story");
+  await expect(dialog).toBeVisible();
+  await dialog.locator("img").evaluate((img: HTMLImageElement) => img.decode());
+  await expect(dialog.locator("img")).toHaveAttribute(
+    "alt",
+    /ga sugar coating/,
+  );
+  expect(
+    (await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id),
+  ).toEqual([]);
+  await page.keyboard.press("Escape");
+  await expect(first).toBeFocused();
 });
