@@ -41,13 +41,16 @@ test("rendered prices, channels and privacy", async ({ page, baseURL }) => {
   await expect(page.locator("#tentang")).toContainText("Wyspell Cat Deck");
   await expect(page.locator("#cara-pesan")).toContainText("Pembayaran QRIS");
   await expect(
-    page.locator('a[href="https://wa.me/6287717326491"]').last(),
+    page.locator('a[href^="https://wa.me/6287717326491?text="]').last(),
   ).toBeVisible();
   await expect(
     page.locator('a[href="https://x.com/sunnywhispers8"]'),
   ).toBeVisible();
   for (const link of await page.locator(".cta").all())
-    await expect(link).toHaveAttribute("href", "https://wa.me/6287717326491");
+    await expect(link).toHaveAttribute(
+      "href",
+      /^https:\/\/wa\.me\/6287717326491\?text=.+/,
+    );
   await expect(
     page.locator(
       '#testimoni,[href="#testimoni"],form,iframe,[href*="instagram"]',
