@@ -6,3 +6,7 @@ export const site = {
   x: "https://x.com/sunnywhispers8",
   handle: "@sunnywhispers8",
 } as const;
+
+export function whatsappLink(message: string) {
+  return site.whatsapp + "?text=" + encodeURIComponent(message);
+}
