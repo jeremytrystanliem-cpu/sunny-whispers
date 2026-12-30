@@ -27,3 +27,7 @@ Manual UAT: compare desktop/tablet/mobile to approved design; check 320–1920px
 ## RC1 polish — 30 Dec 2026 WIB
 
 Removed prototype labels from the design-review variant; retained a single explicit review notice, official prices as design references, disabled booking controls, no contact/payment links, and noindex. Added regression assertions against placeholder labels. Functional build continues to offer WhatsApp booking, QRIS confirmation, X and FAQ. No testimonial permission or new asset-rights evidence received. GitHub Pages publish requested via gated workflow; actual job and live URL must be verified. Workers deployment requires an authenticated Cloudflare account; do not invent a hostname or claim deployment. Domain purchase and official launch remain deferred.
+
+## Workers build retry — 30 Dec 2026
+
+Cloudflare log at 04:37 UTC confirms Node 24.22.3 installs but package.json is missing in the checked-out root. Verified package.json and wrangler.jsonc exist at feature branch HEAD d993d912. Trigger a fresh feature-branch push rather than retrying an older build; verify branch and commit in Cloudflare build metadata. No application source change or official launch.
