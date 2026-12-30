@@ -543,3 +543,41 @@ address a {
     grid-auto-columns: calc((100% - 32px) / 3);
   }
 }
+
+.testimonial-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 16px;
+}
+.testimonial-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--sw-border);
+  border-radius: 50%;
+  background: var(--sw-bg);
+  color: var(--sw-heading);
+  font: inherit;
+  cursor: pointer;
+}
+.chapter-testimonials .quotes {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 85%);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 12px;
+}
+.testimonial {
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .chapter-testimonials .quotes {
+    grid-auto-columns: calc((100% - 24px) / 2);
+  }
+}
+@media (min-width: 1024px) {
+  .chapter-testimonials .quotes {
+    grid-auto-columns: calc((100% - 48px) / 3);
+  }
+}
