@@ -337,3 +337,19 @@ address a {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.faq {
+  max-width: calc(var(--sw-container) + 2 * var(--sw-page-padding));
+}
+.faq p {
+  max-width: 65ch;
+}
+.cta[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.cta[aria-disabled="true"]:hover {
+  background: var(--sw-action);
+}
+.price-panel .cta[aria-disabled="true"]:hover {
+  background: var(--sw-cream);
+}
