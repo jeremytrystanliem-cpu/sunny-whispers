@@ -18,18 +18,26 @@ const extras = services.filter((s) => s.group === "Additional Cards");
           <option value="">Pilih layanan</option>
           {
             primary.map((s) => (
-              <option value={s.id} data-price={s.priceIDR} data-name={s.group + " — " + s.variant}>
+              <option
+                value={s.id}
+                data-price={s.priceIDR}
+                data-name={s.group + " — " + s.variant}
+              >
                 {s.group} — {s.variant} (Rp{s.priceIDR.toLocaleString("id-ID")})
               </option>
             ))
           }
         </select>
         <label for="extra">Tambahan kartu (opsional)</label>
-        <select id="extra">
+        <select id="extra" disabled>
           <option value="">Tanpa tambahan</option>
           {
             extras.map((s) => (
-              <option value={s.id} data-price={s.priceIDR} data-name={s.variant}>
+              <option
+                value={s.id}
+                data-price={s.priceIDR}
+                data-name={s.variant}
+              >
                 {s.variant} — Rp{s.priceIDR.toLocaleString("id-ID")}
               </option>
             ))
@@ -46,9 +54,19 @@ const extras = services.filter((s) => s.group === "Additional Cards");
             <p>Simulasi harga untuk review desain; pemesanan tidak tersedia.</p>
           ) : (
             <>
-              <a id="booking-send" class="booking-send" data-wa={site.whatsapp} aria-disabled="true">Pesan via WhatsApp</a>
+              <a
+                id="booking-send"
+                class="booking-send"
+                data-wa={site.whatsapp}
+                aria-disabled="true"
+              >
+                Pesan via WhatsApp
+              </a>
               <p>Pesanan dan pembayaran dikonfirmasi langsung melalui chat.</p>
-              <noscript>Aktifkan JavaScript untuk kalkulator, atau gunakan tautan WhatsApp di bagian kontak.</noscript>
+              <noscript>
+                Aktifkan JavaScript untuk kalkulator, atau gunakan tautan
+                WhatsApp di bagian kontak.
+              </noscript>
             </>
           )
         }
