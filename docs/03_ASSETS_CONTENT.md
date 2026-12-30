@@ -1,5 +1,11 @@
 # Sunny Whispers — Assets & Content
 
+## Revisi Tentang tanpa foto kartu
+
+Pemilik meminta tiga foto sesi dihapus dari situs. Gambar The Tower, Six of Swords dan Nine of Wands tidak lagi dikirim dalam build. Galeri kartu tidak diperlukan untuk tampilan ini. Nama Wyspell Cat Deck tetap disebut dalam pengantar.
+
+Catatan galeri berikut bersifat historis.
+
 ## Revisi tampilan kartu dan layanan
 
 Lima lembar referensi yang diberikan pemilik memperlihatkan Major Arcana, Cups, Pentacles, Swords dan Wands. Siluet, ilustrasi dan nama The Tower, Six of Swords dan Nine of Wands pada foto sesi sesuai dengan referensi visual. Situs memakai tiga foto tersebut. Berkas lembar asli tidak tersedia di area kerja. [Kampanye Wyspell](https://www.kickstarter.com/projects/wyspell/catarot-tarot-deck-by-wyspell) tidak dapat diakses dari jaringan ini (403). Sampel dari tiga koleksi publik bernama CATAROT berbeda dari referensi dan tidak dipakai. Sisa 75 muka kartu belum tersedia.

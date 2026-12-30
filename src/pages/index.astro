@@ -3,7 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import WhatsAppLink from "../components/WhatsAppLink.astro";
 import Services from "../components/Services.astro";
-import Deck from "../components/Deck.astro";
 import Booking from "../components/Booking.astro";
 import Testimonials from "../components/Testimonials.astro";
 import { site, whatsappLink } from "../content/site";
@@ -59,23 +58,33 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             <p class="eyebrow">Tentang Sunny Whispers</p>
             <h2>Ruang untuk cerita dan refleksi</h2>
             <p>
-              Apa yang ingin kamu pahami tentang hubunganmu? Atau mungkin kamu
-              sedang menimbang langkah berikutnya dalam karier?
+              Kamu bisa mulai dari satu hal yang sedang memenuhi pikiranmu.
+              Ceritakan saat sesi reading, lalu kita bahas bersama sambil
+              melihat kartu yang muncul.
             </p>
             <p>
-              Di Sunny Whispers, kamu bisa membawa pertanyaan itu ke sesi
-              reading. Lewat ilustrasi kucing dan simbol dalam <strong>
+              Di Sunny Whispers, ilustrasi kucing dan simbol dalam <strong>
                 {site.deck}
-              </strong>, kita melihat ceritamu dari sudut pandang lain.
-            </p>
-            <p>
-              Tarot di sini menjadi teman untuk merenung, bukan penentu masa
-              depan.
+              </strong> menemani kamu melihat cerita dari sudut pandang lain. Tarot
+              di sini menjadi teman untuk merenung, bukan penentu masa depan.
             </p>
             <a class="about-link" href="#layanan">
               Temukan layanan yang cocok <span aria-hidden="true">↓</span>
             </a>
-          </div><Deck />
+          </div><aside class="reflections" aria-labelledby="questions">
+            <h3 id="questions">Bingung mulai dari mana?</h3>
+            <ul>
+              <li>Apa yang sebenarnya aku butuhkan dalam hubungan ini?</li>
+              <li>Apa yang perlu aku pertimbangkan sebelum pindah kerja?</li>
+            </ul>
+            <img
+              src={base + "/sw-hero-cat-480w.webp"}
+              width="480"
+              height="320"
+              loading="lazy"
+              alt=""
+            />
+          </aside>
         </div>
       </div>
     </section>

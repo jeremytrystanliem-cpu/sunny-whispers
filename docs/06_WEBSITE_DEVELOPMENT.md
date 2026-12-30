@@ -1,5 +1,11 @@
 # Room 06 — Website Development
 
+## Revisi Tentang tanpa foto kartu
+
+Komponen galeri, data kartu, dan ketiga berkas foto dihapus. Pengantar tetap menautkan pengunjung ke layanan. Pemeriksaan build lokal mengonfirmasi tidak ada folder dist/deck. Tampilan ditinjau pada 375, 768 dan 1440 px di [screenshot terbaru](rc/). Pemeriksaan Workers kini memeriksa isi bagian Tentang dan memastikan foto lama tidak muncul.
+
+Catatan galeri berikut bersifat historis.
+
 ## Revisi tampilan kartu dan layanan
 
 Bagian Tentang kini menggabungkan pengantar dan galeri tiga foto sesi. Pilihan layanan dapat diaktifkan dari seluruh baris harga. Nama aksesibel mengikuti teks varian dan harga, dengan nama layanan sebagai deskripsi. Tes baru meliputi pembukaan kartu langsung, reset filter dan klik nominal harga. Instalasi bersih, validasi konten, build, pemeriksaan tipe, ESLint, Prettier dan audit npm lulus. Lihat [hasil tangkapan layar](rc/) dan pemeriksaan per revisi di [PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6).

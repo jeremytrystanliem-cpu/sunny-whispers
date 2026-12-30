@@ -549,8 +549,7 @@ summary {
   align-items: center;
   flex-wrap: wrap;
 }
-button:not(#menu),
-#suit {
+button:not(#menu) {
   font: inherit;
   cursor: pointer;
   background: var(--sw-bg);
@@ -616,21 +615,6 @@ dialog::backdrop {
   background: transparent;
   color: var(--sw-text);
 }
-#deck dialog {
-  text-align: center;
-}
-#deck dialog img {
-  height: min(43vh, 288px);
-  width: auto;
-  margin: 1rem auto;
-  border-radius: 8px;
-}
-#deck dialog button {
-  margin: 4px;
-}
-#face-name {
-  margin-top: 12px;
-}
 .about-grid {
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
@@ -643,96 +627,69 @@ dialog::backdrop {
   margin-top: 1rem;
   font-weight: 800;
 }
-#deck {
-  text-align: center;
+.reflections {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  background: var(--sw-peach);
+  border-radius: 2.25rem;
   min-width: 0;
 }
-#faces {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  max-width: 480px;
-  margin: auto;
-  aspect-ratio: 480/310;
+.reflections h3 {
+  margin-bottom: 1.4rem;
+  color: var(--sw-blue-deep);
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
 }
-#faces .sky {
+.reflections ul {
+  display: grid;
+  gap: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.reflections li {
+  width: fit-content;
+  max-width: 88%;
+  font-weight: 650;
+  background: var(--sw-bg);
+  padding: 0.95rem 1.25rem;
+  border-radius: 1.4rem 1.4rem 1.4rem 0.25rem;
+}
+.reflections li:last-child {
+  max-width: 66%;
+  justify-self: end;
+  background: var(--sw-blue);
+  color: white;
+  border-radius: 1.4rem 1.4rem 0.25rem 1.4rem;
+}
+.reflections img {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
+  width: 38%;
+  height: auto;
+  bottom: 1%;
+  left: -2%;
+  transform: scaleX(-1);
   pointer-events: none;
 }
-#faces a {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 0.7rem;
-  width: 25%;
-  text-decoration: none;
-  font-weight: 800;
-}
-#faces img {
-  width: 100%;
-  height: auto;
-  background: white;
-  padding: 5%;
-  border-radius: 8%;
-  box-shadow:
-    0 8px 18px #64324030,
-    0 0 0 1px #783f3826;
-}
-#faces:not(.expanded) a {
-  transform: translateY(-7%);
-  z-index: 2;
-}
-#faces:not(.expanded) a:first-of-type {
-  transform: translate(7%, 6%) rotate(-14deg);
-  z-index: 1;
-}
-#faces:not(.expanded) a:last-of-type {
-  transform: translate(-7%, 6%) rotate(14deg);
-  z-index: 1;
-}
-#faces:not(.expanded) span {
+.reflections::after {
+  content: "✦";
   position: absolute;
-  clip-path: inset(50%);
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
+  right: 4%;
+  top: -1.5rem;
+  font-size: 3rem;
+  color: var(--sw-blue);
 }
-#faces a:is(:hover, :focus-visible) {
-  z-index: 3 !important;
-}
-#faces a:is(:hover, :focus-visible) img {
-  transform: translateY(-6%);
-}
-#faces.expanded {
-  gap: 5%;
-  padding-block: 1.5rem;
-  aspect-ratio: auto;
-}
-#faces.expanded .sky {
-  display: none;
-}
-#faces.expanded a {
-  width: 28%;
-}
-#deck > h3 {
-  margin: 0.5rem auto;
-}
-#deck [data-expand] {
-  background: transparent;
-  border: 0;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-  font-weight: 700;
-}
-#deck dialog img {
-  display: block;
-}
-#deck dialog button {
-  max-width: 100%;
+@media (max-width: 420px), (min-width: 768px) and (max-width: 900px) {
+  .reflections li {
+    font-size: 0.93rem;
+    padding: 0.85rem;
+  }
+  .reflections li:last-child {
+    max-width: 75%;
+  }
+  .reflections img {
+    width: 34%;
+  }
 }
 .price-heading {
   margin-bottom: 1.75rem;
@@ -846,7 +803,6 @@ dialog::backdrop {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #faces img,
   .price-group svg {
     transition: transform 0.2s ease;
   }

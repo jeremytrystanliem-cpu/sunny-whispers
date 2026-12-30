@@ -37,10 +37,16 @@ try {
     await page.locator("meta[name=robots]").getAttribute("content"),
     /noindex/,
   );
+  assert.equal(await page.locator("#tentang .reflections li").count(), 2);
+  assert.equal(await page.locator('[src*="/deck/"], #deck').count(), 0);
+  for (const slug of ["tower", "six-swords", "nine-wands"]) {
+    const oldPhoto = await page.request.get("/deck/" + slug + ".webp");
+    assert.equal(oldPhoto.status(), 404);
+  }
   for (const path of await page
-    .locator("#faces img,.testimonial img")
+    .locator(".testimonial img")
     .evaluateAll((imgs) => imgs.map((img) => img.getAttribute("src")))) {
-    assert.match(path, /^\/(feedback|deck)\/[A-Za-z0-9-]+\.webp$/);
+    assert.match(path, /^\/feedback\/[A-Za-z0-9-]+\.webp$/);
     const asset = await page.request.get(path);
     assert.ok(
       asset.ok() && (await asset.body()).equals(readFileSync("dist" + path)),

@@ -1,5 +1,11 @@
 # Sunny Whispers — UI/UX Design
 
+## Revisi Tentang tanpa foto kartu
+
+Bagian Tentang mengganti galeri dengan dua contoh pertanyaan refleksi tentang hubungan dan karier. Gelembung percakapan memakai warna merek dan ilustrasi kucing yang sudah tersedia. Contoh ditulis sebagai inspirasi pengunjung dan tidak berasal dari percakapan pelanggan.
+
+Catatan galeri berikut bersifat historis.
+
 ## Revisi tampilan kartu dan layanan
 
 Tiga kartu ditata seperti kipas dengan bingkai terang, orbit dan aksen bintang di samping cerita Sunny Whispers. Pengunjung bisa langsung membuka kartu. Tombol Jelajahi kartu menampilkan nama dan filter. Di layar kecil, kartu berada setelah pengantar.
