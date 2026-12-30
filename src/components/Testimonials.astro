@@ -13,14 +13,14 @@ import { testimonials } from "../content/testimonials";
           pribadi.
         </p>
         <div class="testimonial-controls" hidden>
-          <button type="button" data-prev aria-label="Testimoni sebelumnya">
+          <button type="button" id="quote-prev" aria-label="Testimoni sebelumnya">
             ←
           </button>
-          <button type="button" data-next aria-label="Testimoni berikutnya">
+          <button type="button" id="quote-next" aria-label="Testimoni berikutnya">
             →
           </button>
         </div>
-        <div class="testimonial-track" tabindex="0" aria-label="Kutipan pelanggan">
+        <div class="quotes" id="quote-track" tabindex="0" aria-label="Testimoni pelanggan">
           {testimonials.map((t) => (
             <figure class="testimonial" data-testimonial={t.id}>
               <span class="quote-mark" aria-hidden="true">“</span>
@@ -34,23 +34,16 @@ import { testimonials } from "../content/testimonials";
   )
 }
 <script>
-  const track = document.querySelector<HTMLElement>(".testimonial-track");
+  const track = document.querySelector<HTMLElement>("#quote-track");
   const controls = document.querySelector<HTMLElement>(".testimonial-controls");
-  if (track && controls) {
+  const prev = document.querySelector<HTMLButtonElement>("#quote-prev");
+  const next = document.querySelector<HTMLButtonElement>("#quote-next");
+  if (track && controls && prev && next) {
     controls.hidden = false;
-    for (const [selector, direction] of [
-      ["[data-prev]", -1],
-      ["[data-next]", 1],
-    ] as const) {
-      controls.querySelector(selector)?.addEventListener("click", () => {
-        const card = track.querySelector("figure");
-        track.scrollBy({
-          left: direction * ((card?.getBoundingClientRect().width ?? 0) + 16),
-          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches
-            ? "instant"
-            : "smooth",
-        });
-      });
-    }
+    const move = (direction: number) => {
+      track.scrollBy({ left: direction * track.clientWidth, behavior: "auto" });
+    };
+    prev.addEventListener("click", () => move(-1));
+    next.addEventListener("click", () => move(1));
   }
 </script>
