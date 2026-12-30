@@ -6,7 +6,7 @@ const { label = "Pesan via WhatsApp" } = Astro.props;
 {
   import.meta.env.BASE_URL.startsWith("/sunny-whispers") ? (
     <span class="cta" role="link" aria-disabled="true">
-      Contoh CTA (nonaktif)
+      {label}
     </span>
   ) : (
     <a class="cta" href={site.whatsapp}>
