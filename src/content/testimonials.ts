@@ -17,4 +17,29 @@ export const testimonials: Testimonial[] = [
     quote: "kmnya juga enak bgt diajak curhat n diskusi banyaakkk",
     attribution: "Pelanggan anonim",
   },
+  {
+    id: "T07",
+    quote: "Very thankful kak",
+    attribution: "Pelanggan anonim",
+  },
+  {
+    id: "T08",
+    quote: "idk tp aku suka sm pembacaan km ka ga sugar coating dan langsung to the point",
+    attribution: "Pelanggan anonim",
+  },
+  {
+    id: "T09",
+    quote: "JUJUR VIBESNYA RELATE BGT SIH KAK KE AKU <333",
+    attribution: "Pelanggan anonim",
+  },
+  {
+    id: "T11",
+    quote: "aku suka bgt reading yg to the point kek kakaa",
+    attribution: "Pelanggan anonim",
+  },
+  {
+    id: "T12",
+    quote: "sumpah mantep banget bacaan kaka",
+    attribution: "Pelanggan anonim",
+  },
 ];
