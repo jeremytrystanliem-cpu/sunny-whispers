@@ -76,46 +76,46 @@ Register internal, bukan konten publik. 40 slot administratif, belum dipetakan k
 
 | ID | Sumber terpetakan | Inspeksi | Kategori | Izin | Sanitasi | Publikasi |
 |---|---|---|---|---|---|---|
-| T-01 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-02 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-03 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-04 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-05 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-06 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-07 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-08 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-09 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-10 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-11 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-12 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-13 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-14 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-15 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-16 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-17 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-18 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-19 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-20 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-21 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-22 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-23 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-24 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-25 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-26 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-27 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-28 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-29 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-30 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-31 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-32 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-33 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-34 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-35 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-36 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-37 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-38 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-39 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-40 | TBD | Belum | TBD | TBD | Belum | HOLD |
+| T-01 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-02 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-03 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-04 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-05 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-06 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-07 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-08 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-09 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-10 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-11 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-12 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-13 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-14 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-15 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-16 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-17 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-18 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-19 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-20 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-21 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-22 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-23 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-24 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-25 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-26 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-27 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-28 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-29 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-30 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-31 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-32 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-33 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-34 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-35 | transkripsi repo | Teks | Anonim | Ya | Ya | LIVE |
+| T-36 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-37 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-38 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-39 | TBD | Belum | TBD | Ya | Belum | HOLD |
+| T-40 | TBD | Belum | TBD | Ya | Belum | HOLD |
 
 Prosedur: petakan ID ke sumber privat dan cek duplikasi; baca konteks lengkap; kategorikan hanya berdasarkan isi aktual (usulan kategori: komunikasi, pengalaman reading, kejelasan penyampaian, pengalaman pemesanan, lainnya); jangan menyimpulkan akurasi tarot dari testimoni. Pilih kutipan relevan, beragam, dapat dipahami tanpa konteks sensitif dan tidak menyesatkan. Simpan teks asli di ruang privat, usulkan redaksi minimal, minta izin atas versi final, kanal website, atribusi dan cakupan penggunaan. Jangan mengubah makna, membuat komposit atau mengarang nama/avatar/rating. Catat bukti izin, tanggal, versi kutipan, status penarikan, reviewer dan ID ekspor di register privat. Jika izin ditarik, hapus versi publik dan perbarui cache/build. Utamakan teks HTML; screenshot hanya jika perlu, redaksi permanen nama, avatar, handle, nomor, waktu/isi sensitif dan metadata; sediakan ekuivalen teks yang disetujui. Jangan memasukkan tautan sumber privat ke build publik. Jumlah tampil diputuskan room 04 setelah seleksi; tidak ada kuota fiktif.
 

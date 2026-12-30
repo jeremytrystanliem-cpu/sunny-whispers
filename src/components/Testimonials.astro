@@ -13,15 +13,29 @@ import { testimonials } from "../content/testimonials";
           pribadi.
         </p>
         <div class="testimonial-controls" hidden>
-          <button type="button" id="quote-prev" aria-label="Testimoni sebelumnya">
-            ←
-          </button>
-          <button type="button" id="quote-next" aria-label="Testimoni berikutnya">
+          <>
+            <button id="all" aria-expanded="false" aria-controls="quote-track">
+              Lihat semua
+            </button>
+            <output id="position" aria-live="polite" />
+            <button
+              type="button"
+              id="quote-prev"
+              aria-label="Testimoni sebelumnya"
+            >
+              ←
+            </button>
+          </>
+          <button
+            type="button"
+            id="quote-next"
+            aria-label="Testimoni berikutnya"
+          >
             →
           </button>
         </div>
         <div
-          class="quotes"
+          class="rail"
           id="quote-track"
           tabindex="0"
           role="region"
@@ -29,7 +43,9 @@ import { testimonials } from "../content/testimonials";
         >
           {testimonials.map((t) => (
             <figure class="testimonial" data-testimonial={t.id}>
-              <span class="quote-mark" aria-hidden="true">“</span>
+              <span class="quote-mark" aria-hidden="true">
+                “
+              </span>
               <blockquote>{t.quote}</blockquote>
               {t.attribution && <figcaption>{t.attribution}</figcaption>}
             </figure>
@@ -41,15 +57,43 @@ import { testimonials } from "../content/testimonials";
 }
 <script>
   const track = document.querySelector<HTMLElement>("#quote-track");
-  const controls = document.querySelector<HTMLElement>(".testimonial-controls");
+  const controls = document.querySelector<HTMLElement>(
+    "#testimoni .testimonial-controls",
+  );
   const prev = document.querySelector<HTMLButtonElement>("#quote-prev");
   const next = document.querySelector<HTMLButtonElement>("#quote-next");
   if (track && controls && prev && next) {
     controls.hidden = false;
-    const move = (direction: number) => {
-      track.scrollBy({ left: direction * track.clientWidth, behavior: "auto" });
+    const toggle = document.querySelector<HTMLButtonElement>("#all")!;
+    const indicator = document.querySelector<HTMLElement>("#position")!;
+    const items = Array.from(track.children) as HTMLElement[];
+    const stride = () =>
+      items[1]?.offsetLeft - items[0].offsetLeft || track.clientWidth;
+    const sync = () => {
+      const first = Math.round(track.scrollLeft / stride()) + 1;
+      const last = Math.min(
+        items.length,
+        first + Math.round(track.clientWidth / stride()) - 1,
+      );
+      indicator.textContent =
+        (first === last ? first : first + "–" + last) + " / " + items.length;
+      prev.disabled = track.scrollLeft < 1;
+      next.disabled =
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
     };
-    prev.addEventListener("click", () => move(-1));
-    next.addEventListener("click", () => move(1));
+    const move = (n: number) => track.scrollBy({ left: n * stride() });
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    track.onscroll = sync;
+    new ResizeObserver(sync).observe(track);
+    toggle.onclick = () => {
+      const open = track.classList.toggle("expanded");
+      toggle.textContent = open ? "Ringkas" : "Lihat semua";
+      toggle.setAttribute("aria-expanded", String(open));
+      indicator.hidden = prev.hidden = next.hidden = open;
+      track.scrollLeft = 0;
+      sync();
+    };
+    sync();
   }
 </script>

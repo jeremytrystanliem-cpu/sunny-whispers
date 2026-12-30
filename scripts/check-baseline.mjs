@@ -28,13 +28,31 @@ assert.deepEqual(prices, expected);
 console.log("Room 03 and 04 agree on all 10 service variants and amounts.");
 
 // A change in consent status requires human review before changing this check.
+const { testimonials } = await import("../src/content/testimonials.ts");
+const ids = new Set(testimonials.map((t) => t.id));
+assert.equal(ids.size, testimonials.length);
+assert.equal(
+  new Set(testimonials.map((t) => t.quote.trim().toLowerCase())).size,
+  ids.size,
+);
+for (const t of testimonials) {
+  assert.match(t.id, /^T(0[1-9]|[12]\d|3\d|40)$/);
+  assert.equal(t.attribution, "Pelanggan anonim");
+  assert.ok(t.quote.trim());
+  assert.doesNotMatch(t.quote, /@|https?:|\d{5}/i);
+}
 const register = content.filter(([id]) => /^T-\d+$/.test(id));
 assert.equal(register.length, 40);
 for (const [index, row] of register.entries()) {
   assert.equal(row[0], "T-" + String(index + 1).padStart(2, "0"));
-  assert.equal(row.at(-1), "HOLD", row[0]);
+  assert.equal(row[4], "Ya");
+  assert.equal(
+    row.at(-1),
+    ids.has(row[0].replace("-", "")) ? "LIVE" : "HOLD",
+    row[0],
+  );
 }
-console.log("All 40 testimonial register entries remain on hold.");
+console.log("40 permissions recorded. Anonymous excerpts matched to register.");
 
 const data = JSON.parse(
   readFileSync(

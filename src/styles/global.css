@@ -100,7 +100,7 @@ button {
 .header nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 1.5rem;
+  gap: 0 clamp(10px, 1.45vw, 22px);
 }
 .header nav a,
 address a {
@@ -148,8 +148,7 @@ address a:hover,
   transform: none;
 }
 .hero,
-.price-grid,
-.quotes {
+.price-grid {
   display: grid;
   gap: 24px;
 }
@@ -305,8 +304,7 @@ address a {
     margin: 0;
   }
   .hero,
-  .price-grid,
-  .quotes {
+  .price-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .hero {
@@ -332,9 +330,6 @@ address a {
   }
   h1 {
     letter-spacing: -0.01em;
-  }
-  .quotes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -476,7 +471,7 @@ address a {
 .chapter-testimonials {
   background: var(--sw-cream);
 }
-.chapter-testimonials .quotes {
+.chapter-testimonials .rail {
   margin-top: 24px;
 }
 .testimonial {
@@ -507,7 +502,7 @@ address a {
   gap: 8px;
   margin-top: 16px;
 }
-.testimonial-controls button {
+.testimonial-controls button:not([aria-expanded]) {
   min-width: 44px;
   min-height: 44px;
   border: 1px solid var(--sw-border);
@@ -517,67 +512,166 @@ address a {
   font: inherit;
   cursor: pointer;
 }
-.testimonial-track {
+.header nav {
+  font-weight: 700;
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .header .cta {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .header nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.price-group a {
+  color: white;
+  display: inline-block;
+  min-height: 28px;
+}
+.price-group a:focus-visible {
+  outline-color: white;
+}
+.hero p:not(.eyebrow) {
+  font-size: 1.125rem;
+  max-width: 52ch;
+}
+h1,
+h2 {
+  text-wrap: balance;
+}
+.chapter-about .deck-feature {
+  background: transparent;
+  border-left: 2px solid var(--sw-peach);
+  padding: 0 0 0 24px;
+  border-radius: 0;
+}
+.eyebrow::before {
+  content: "✦";
+  height: auto;
+  width: auto;
+  background: none;
+  color: var(--sw-blue);
+}
+.price-panel {
+  padding: clamp(20px, 4vw, 48px);
+}
+.booking-panel {
+  background: color-mix(in srgb, var(--sw-peach) 30%, var(--sw-bg));
+}
+.booking-fields select {
+  max-width: 100%;
+  text-overflow: ellipsis;
+}
+#preview p {
+  white-space: pre-line;
+}
+details {
+  border-top: 1px solid var(--sw-border);
+  padding-block: 10px;
+}
+summary {
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--sw-blue);
+  padding-block: 10px;
+}
+.steps {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 85%;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 12px 4px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 24px;
+  list-style: none;
+  padding: 0;
+  counter-reset: step;
 }
-.testimonial-track .testimonial {
-  scroll-snap-align: start;
+.steps li::before {
+  counter-increment: step;
+  content: "0" counter(step);
+  display: block;
+  font: 600 2rem var(--sw-font-heading);
+  color: var(--sw-text);
+  border-bottom: 2px solid var(--sw-peach);
+  margin-bottom: 16px;
 }
-.testimonial-track:focus-visible {
-  outline: 2px solid var(--sw-focus);
-  outline-offset: 2px;
-}
-@media (min-width: 768px) {
-  .testimonial-track {
-    grid-auto-columns: calc((100% - 16px) / 2);
-  }
-}
-@media (min-width: 1024px) {
-  .testimonial-track {
-    grid-auto-columns: calc((100% - 32px) / 3);
-  }
-}
-
 .testimonial-controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 16px;
+  align-items: center;
+  flex-wrap: wrap;
 }
-.testimonial-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--sw-border);
-  border-radius: 50%;
-  background: var(--sw-bg);
-  color: var(--sw-heading);
+button:not(#menu),
+#suit {
   font: inherit;
   cursor: pointer;
+  background: var(--sw-bg);
+  color: var(--sw-blue);
+  border: 1px solid currentColor;
+  border-radius: 24px;
+  min-height: 44px;
+  padding: 8px 16px;
 }
-.chapter-testimonials .quotes {
-  grid-template-columns: none;
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+#reset,
+#all,
+[data-expand] {
+  justify-self: start;
+  margin-right: auto;
+}
+.rail {
+  display: grid;
+  gap: 24px;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 85%);
+  grid-auto-columns: 100%;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 12px;
 }
-.testimonial {
+.rail > * {
   scroll-snap-align: start;
 }
 @media (min-width: 768px) {
-  .chapter-testimonials .quotes {
+  .rail {
     grid-auto-columns: calc((100% - 24px) / 2);
   }
 }
 @media (min-width: 1024px) {
-  .chapter-testimonials .quotes {
+  .rail {
     grid-auto-columns: calc((100% - 48px) / 3);
+  }
+}
+.rail.expanded {
+  grid-auto-flow: row;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+#deck {
+  margin-top: 32px;
+}
+#faces a {
+  padding: 8px;
+  text-align: center;
+}
+#deck img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  max-height: 60vh;
+}
+dialog {
+  background: var(--sw-bg);
+  border: none;
+  border-radius: 16px;
+  max-width: 94vw;
+}
+dialog::backdrop {
+  background: #252049bf;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cta,
+  button {
+    transition: background-color 0.2s;
   }
 }

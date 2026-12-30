@@ -1,0 +1,134 @@
+---
+import { cards } from "../content/deck";
+const suits = [...new Set(cards.map((c) => c.suit))];
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const ordered = [...cards].sort(
+  (a, b) => Number(b.featured) - Number(a.featured),
+);
+---
+
+{
+  cards.length > 0 && (
+    <section id="deck">
+      <h3>Jelajahi Wyspell Cat Deck</h3>
+      <label>
+        Kelompok kartu{" "}
+        <select id="suit">
+          <option value="">Semua kartu</option>
+          {suits.map((s) => (
+            <option>{s}</option>
+          ))}
+        </select>
+      </label>
+      <div class="testimonial-controls">
+        <>
+          <button data-back aria-label="Kartu sebelumnya">
+            ←
+          </button>
+          <button data-forward aria-label="Kartu berikutnya">
+            →
+          </button>
+          <button data-expand aria-expanded="false" aria-controls="faces">
+            Lihat semua
+          </button>
+        </>
+      </div>
+      <div class="rail" id="faces">
+        {ordered.map((card) => (
+          <a href={base + "/deck/" + card.file} data-suit={card.suit}>
+            <img
+              width={card.width}
+              height={card.height}
+              loading="lazy"
+              src={base + "/deck/" + card.file}
+              alt={card.alt}
+            />
+            {card.name}
+          </a>
+        ))}
+      </div>
+      <dialog aria-labelledby="face-name">
+        <>
+          <button id="close">Tutup</button>
+          <h3 id="face-name" aria-live="polite" />
+          <div id="art" />
+          <button data-back>Sebelumnya</button>
+          <button data-forward>Berikutnya</button>
+        </>
+      </dialog>
+    </section>
+  )
+}
+<script>
+  const deck = document.querySelector("#deck");
+  if (deck) {
+    const rail = deck.querySelector<HTMLElement>("#faces")!;
+    const modal = deck.querySelector("dialog")!;
+    const filter = deck.querySelector("select")!;
+    const faces = [...rail.querySelectorAll("a")];
+    let current = faces[0];
+    function show(face: HTMLAnchorElement) {
+      current = face;
+      const img = face.querySelector("img")!.cloneNode() as HTMLImageElement;
+      img.loading = "eager";
+      modal.querySelector("#art")!.replaceChildren(img);
+      modal.querySelector("h3")!.textContent = face.textContent;
+      if (!modal.open) modal.showModal();
+    }
+    faces.forEach(
+      (face) =>
+        (face.onclick = (e) => {
+          e.preventDefault();
+          show(face);
+        }),
+    );
+    filter.onchange = () => {
+      faces.forEach(
+        (face) =>
+          (face.hidden = !!filter.value && face.dataset.suit !== filter.value),
+      );
+      rail.scrollLeft = 0;
+    };
+    modal.querySelector("button")!.onclick = () => modal.close();
+    function step(delta: number) {
+      const visible = faces.filter((face) => !face.hidden);
+      if (modal.open)
+        show(
+          visible[
+            (visible.indexOf(current) + delta + visible.length) % visible.length
+          ],
+        );
+      else rail.scrollBy({ left: delta * (visible[0].offsetWidth + 24) });
+    }
+    deck
+      .querySelectorAll("button[data-back],button[data-forward]")
+      .forEach((btn) =>
+        btn.addEventListener("click", () =>
+          step(btn.hasAttribute("data-back") ? -1 : 1),
+        ),
+      );
+    const expand = deck.querySelector<HTMLButtonElement>("[data-expand]")!;
+    expand.onclick = () => {
+      const open = rail.classList.toggle("expanded");
+      expand.setAttribute("aria-expanded", String(open));
+      expand.textContent = open ? "Ringkas" : "Lihat semua";
+      deck
+        .querySelectorAll<HTMLElement>(
+          ".testimonial-controls button:not([data-expand])",
+        )
+        .forEach((btn) => (btn.hidden = open));
+    };
+    modal.onkeydown = (e) => {
+      if (["ArrowLeft", "ArrowRight"].includes(e.key))
+        step(e.key === "ArrowLeft" ? -1 : 1);
+    };
+    let start = 0;
+    modal.ontouchstart = (e) => {
+      start = e.touches[0].clientX;
+    };
+    modal.ontouchend = (e) => {
+      const dx = start - e.changedTouches[0].clientX;
+      if (Math.abs(dx) > 50) step(Math.sign(dx));
+    };
+  }
+</script>

@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Header from "../components/Header.astro";
 import WhatsAppLink from "../components/WhatsAppLink.astro";
 import Services from "../components/Services.astro";
+import Deck from "../components/Deck.astro";
 import Booking from "../components/Booking.astro";
 import Testimonials from "../components/Testimonials.astro";
 import { site, whatsappLink } from "../content/site";
@@ -16,7 +17,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     {
       visualReview && (
         <p class="container" role="note">
-          {"Preview desain Sunny Whispers — bukan penawaran layanan. Pemesanan dan pembayaran tidak tersedia di halaman ini."}
+          {
+            "Preview desain Sunny Whispers — bukan penawaran layanan. Pemesanan dan pembayaran tidak tersedia di halaman ini."
+          }
         </p>
       )
     }
@@ -33,7 +36,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           }
         </p>
         <div class="actions">
-          <WhatsAppLink /><a href="#layanan">Lihat layanan &amp; harga</a>
+          <WhatsAppLink
+            message="Halo Sunny Whispers! Aku ingin memulai sesi tarot reading. Bagaimana cara memesannya?"
+          /><a href="#layanan">Lihat layanan &amp; harga</a>
         </div>
       </div>
       <img
@@ -70,15 +75,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
               Nuansa kucing dan simbol tarot menjadi bagian dari pengalaman
               reading Sunny Whispers.
             </p>
-            <img
-              src={`${base}/sw-brand-lockup.webp`}
-              width="768"
-              height="512"
-              loading="lazy"
-              alt="Sunny Whispers"
-            />
+            <p>
+              Misalnya, apa yang ingin kamu pahami tentang hubunganmu? Pilihan
+              apa yang bisa kamu pertimbangkan dalam karier? Saat reading, kamu
+              bisa membahas pertanyaanmu bersama Sunny Whispers.
+            </p>
           </div>
-      </div>
+        </div><Deck />
       </div>
     </section>
     <div class="chapter chapter-services">
@@ -87,43 +90,60 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <section id="cara-pesan" class="container section chapter-process">
       <p class="eyebrow">Langkah berikutnya</p>
       <h2>Cara pesan</h2>
-      <p>
-        {
-          visualReview
-            ? "Pilih jenis reading yang sesuai dengan pertanyaan atau cerita yang ingin kamu refleksikan."
-            : "Pilih layanan, lalu hubungi Sunny Whispers melalui WhatsApp untuk membicarakan pesananmu."
-        }
-      </p>
-      <h3>{visualReview ? "Informasi pembayaran" : "Pembayaran QRIS"}</h3>
-      <p>
-        {
-          visualReview
-            ? "Halaman review ini tidak menerima pembayaran."
-            : "Bayar dengan QRIS dan konfirmasikan pembayaran melalui WhatsApp."
-        }
-      </p>
+      {
+        visualReview ? (
+          <p>
+            Kenali layanan, bandingkan harga, dan coba hitung estimasi pilihanmu
+            di halaman ini.
+          </p>
+        ) : (
+          <ol class="steps">
+            <li>
+              <h3>Pilih layanan</h3>Tentukan jenis reading dan tambahan kartu
+              jika perlu.
+            </li>
+            <li>
+              <h3>Konfirmasi pesanan</h3>Periksa rincian, lalu kirim pesan
+              melalui WhatsApp.
+            </li>
+            <li>
+              <h3>Pembayaran QRIS</h3>Bayar dengan QRIS dan konfirmasikan
+              pembayaran melalui WhatsApp.
+            </li>
+            <li>
+              <h3>Mulai reading</h3>Ceritakan pertanyaanmu dan ikuti sesi
+              langsung melalui WhatsApp.
+            </li>
+          </ol>
+        )
+      }
     </section>
     <section id="faq" class="container section faq chapter-faq">
       <p class="eyebrow">Sebelum reading</p>
       <h2>Pertanyaan umum</h2>
-      <h3>Deck apa yang digunakan?</h3>
-      <p>Sunny Whispers menggunakan Wyspell Cat Deck.</p>
-      <h3>Di mana sesi reading berlangsung?</h3>
-      <p>
-        {
-          visualReview
-            ? "Sesi reading tidak tersedia pada halaman demonstrasi ini."
-            : "Seluruh sesi reading ditangani langsung melalui WhatsApp."
-        }
-      </p>
-      <h3>Apakah website memproses pembayaran?</h3>
-      <p>
-        {
-          visualReview
-            ? "Tidak. Halaman demonstrasi ini tidak menerima pembayaran."
-            : "Tidak. Pembayaran menggunakan QRIS dan dikonfirmasi melalui WhatsApp."
-        }
-      </p>
+      <details>
+        <summary>Deck apa yang digunakan?</summary><p>
+          Sunny Whispers menggunakan Wyspell Cat Deck.
+        </p>
+      </details>
+      <details>
+        <summary>Di mana sesi reading berlangsung?</summary><p>
+          {
+            visualReview
+              ? "Sesi reading tidak tersedia pada halaman demonstrasi ini."
+              : "Seluruh sesi reading ditangani langsung melalui WhatsApp."
+          }
+        </p>
+      </details>
+      <details>
+        <summary>Apakah website memproses pembayaran?</summary><p>
+          {
+            visualReview
+              ? "Tidak. Halaman demonstrasi ini tidak menerima pembayaran."
+              : "Tidak. Pembayaran menggunakan QRIS dan dikonfirmasi melalui WhatsApp."
+          }
+        </p>
+      </details>
     </section>
     <section class="container section">
       <div class="closing">

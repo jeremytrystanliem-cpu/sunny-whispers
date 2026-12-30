@@ -19,7 +19,17 @@ function localize(variant: string) {
       items.map((item) => (
         <li data-service={item.id}>
           <>
-            <span>{localize(item.variant)}</span>
+            {name === "Additional Cards" ? (
+              <span>{localize(item.variant)}</span>
+            ) : (
+              <a
+                href="#booking"
+                data-pick={item.id}
+                aria-label={localize(item.variant) + " — pilih " + name}
+              >
+                <span>{localize(item.variant)}</span> ↗
+              </a>
+            )}
             <strong>Rp{item.priceIDR.toLocaleString("id-ID")}</strong>
           </>
         </li>

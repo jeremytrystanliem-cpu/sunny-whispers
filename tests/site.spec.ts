@@ -51,11 +51,7 @@ test("rendered prices, channels and privacy", async ({ page, baseURL }) => {
       "href",
       /^https:\/\/wa\.me\/6287717326491\?text=.+/,
     );
-  await expect(
-    page.locator(
-      'form,iframe,[href*="instagram"]',
-    ),
-  ).toHaveCount(0);
+  await expect(page.locator('form,iframe,[href*="instagram"]')).toHaveCount(0);
   await expect(page.locator("#testimoni")).toBeVisible();
   await expect(page.locator("#testimoni [data-testimonial]")).toHaveCount(16);
   await expect(page.locator("meta[name=robots]")).toHaveAttribute(
