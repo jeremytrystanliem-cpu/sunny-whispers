@@ -353,3 +353,105 @@ address a {
 .price-panel .cta[aria-disabled="true"]:hover {
   background: var(--sw-cream);
 }
+
+.about-grid,
+.booking-grid {
+  display: grid;
+  gap: 24px;
+}
+.about-grid p + p {
+  margin-top: 1rem;
+}
+.deck-feature,
+.booking-panel {
+  padding: clamp(16px, 4vw, 32px);
+  border-radius: var(--sw-radius-lg);
+  background: var(--sw-cream);
+}
+.deck-feature img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto 0;
+}
+.booking-grid {
+  margin-top: 24px;
+}
+.booking-fields,
+.booking-summary {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  min-width: 0;
+}
+.booking-fields label {
+  font-weight: 700;
+}
+.booking-fields select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--sw-text);
+  border-radius: var(--sw-radius-sm);
+  background: var(--sw-bg);
+  color: var(--sw-text);
+  font: inherit;
+  padding: 8px;
+}
+.booking-fields select:focus-visible {
+  outline: 2px solid var(--sw-focus);
+  outline-offset: 3px;
+}
+.booking-summary {
+  padding: 20px;
+  background: var(--sw-bg);
+  border-radius: var(--sw-radius-md);
+}
+#booking-total {
+  font: 700 2rem/1.2 var(--sw-font-heading);
+  color: var(--sw-heading);
+}
+.booking-send {
+  display: block;
+  padding: 12px;
+  text-align: center;
+  background: var(--sw-action);
+  color: var(--sw-on-action);
+  border-radius: var(--sw-radius-sm);
+  font-weight: 700;
+  text-decoration: none;
+}
+.booking-send[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: var(--sw-cream);
+  color: var(--sw-text);
+}
+@media (max-width: 767px) {
+  .header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+  }
+  .header .brand {
+    margin: 0;
+  }
+  .header button {
+    min-width: 44px;
+    font-size: 1.5rem;
+    justify-self: end;
+  }
+  .header button span {
+    margin: 0;
+  }
+  .header nav {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 768px) {
+  .about-grid,
+  .booking-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
