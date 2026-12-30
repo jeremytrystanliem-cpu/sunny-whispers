@@ -32,3 +32,23 @@ test("reading photos filter and open with keyboard navigation", async ({
   await expect(first).toBeFocused();
   await expect(page.locator("#quote-next")).toBeVisible();
 });
+test("card fan opens directly and resets its filter on collapse", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const filter = page.locator("#suit");
+  await expect(filter).toBeHidden();
+  await page.locator("#faces img").nth(1).click();
+  await expect(page.locator("#face-name")).toHaveText("Six of Swords");
+  await page.locator("#close").click();
+  const toggle = page.locator("[data-expand]");
+  await toggle.click();
+  await filter.selectOption("Wands");
+  await toggle.click();
+  await expect(page.locator("#faces a:visible")).toHaveCount(3);
+  await expect(filter).toBeHidden();
+  await page.locator(".about-link").click();
+  await expect(page.locator("#layanan h2")).toBeInViewport();
+  await page.locator('[data-pick="S04"] strong').click();
+  await expect(page.locator("#reading")).toHaveValue("S04");
+});

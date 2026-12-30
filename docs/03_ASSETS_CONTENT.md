@@ -1,5 +1,9 @@
 # Sunny Whispers — Assets & Content
 
+## Revisi tampilan kartu dan layanan
+
+Lima lembar referensi yang diberikan pemilik memperlihatkan Major Arcana, Cups, Pentacles, Swords dan Wands. Siluet, ilustrasi dan nama The Tower, Six of Swords dan Nine of Wands pada foto sesi sesuai dengan referensi visual. Situs memakai tiga foto tersebut. Berkas lembar asli tidak tersedia di area kerja. [Kampanye Wyspell](https://www.kickstarter.com/projects/wyspell/catarot-tarot-deck-by-wyspell) tidak dapat diakses dari jaringan ini (403). Sampel dari tiga koleksi publik bernama CATAROT berbeda dari referensi dan tidak dipakai. Sisa 75 muka kartu belum tersedia.
+
 ## Kandidat tinjauan klien · 30 Desember 2026
 
 Pemilik mengizinkan publikasi seluruh 40 referensi dan penggunaan artwork Wyspell. Semua poster 1080 × 1350 diperiksa secara visual. 39 berkas unik berdasarkan SHA-256. T06 dan T20 identik, T14 dan T18 mengulang percakapan. Pilihan akhir berisi 25 cuplikan gambar anonim dari 25 poster. Angka ini tidak menyatakan jumlah pelanggan. Sisanya disisihkan karena duplikasi, konteks privat, transaksi, bahasa atau tidak ada pesan yang aman dan bermakna secara mandiri. Hanya piksel pesan terpilih yang disimpan dalam WebP lossless. Timestamp di tepi dibuang secara permanen. Atribut alt memberi akses ke isi pesan. Arsip asli, kontak dan bukti izin tetap di luar Git.

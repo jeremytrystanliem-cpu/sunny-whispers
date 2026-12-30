@@ -7,9 +7,18 @@ const groups = [...new Set(services.map((s) => s.group))];
 ---
 
 <section id="layanan" class="container section">
-  <div class="price-panel">
+  <div class="price-heading">
+    <p class="eyebrow">Pilih reading</p>
     <h2>Layanan &amp; harga</h2>
-    {visualReview && <p>Harga adalah referensi desain, bukan penawaran.</p>}
+    <p>
+      {
+        visualReview
+          ? "Harga adalah referensi desain, bukan penawaran."
+          : "Pilih baris harga untuk melihat rincian dan menghitung total pesananmu."
+      }
+    </p>
+  </div>
+  <div class="price-panel">
     <div class="price-grid">
       {
         groups.map((group) => (
@@ -20,8 +29,11 @@ const groups = [...new Set(services.map((s) => s.group))];
         ))
       }
     </div>
-    <WhatsAppLink
-      message="Halo Sunny Whispers! Aku sudah melihat daftar harga. Boleh bantu memilih layanan yang sesuai?"
-    />
+    <div class="price-help">
+      <p>Masih bingung memilih layanan?</p><WhatsAppLink
+        label="Tanya via WhatsApp"
+        message="Halo Sunny Whispers! Aku sudah melihat daftar harga. Boleh bantu memilih layanan yang sesuai?"
+      />
+    </div>
   </div>
 </section>

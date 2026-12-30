@@ -1,5 +1,9 @@
 # Room 06 — Website Development
 
+## Revisi tampilan kartu dan layanan
+
+Bagian Tentang kini menggabungkan pengantar dan galeri tiga foto sesi. Pilihan layanan dapat diaktifkan dari seluruh baris harga. Nama aksesibel mengikuti teks varian dan harga, dengan nama layanan sebagai deskripsi. Tes baru meliputi pembukaan kartu langsung, reset filter dan klik nominal harga. Instalasi bersih, validasi konten, build, pemeriksaan tipe, ESLint, Prettier dan audit npm lulus. Lihat [hasil tangkapan layar](rc/) dan pemeriksaan per revisi di [PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6).
+
 ## Pembaruan arsip dan foto sesi
 
 Testimoni kini menampilkan 25 potongan screenshot asli yang sudah diperiksa, tanpa blok kutipan ketik ulang. Tautan gambar tetap berfungsi tanpa JavaScript. Dialog memakai Escape dan mengembalikan fokus. Tiga foto muka kartu dari poster sesi tersedia dengan filter, navigasi dan pembesaran. Lihat [asal aset](03_ASSETS_CONTENT.md) dan [hasil visual](rc/).

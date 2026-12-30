@@ -200,61 +200,6 @@ address a:hover,
   align-items: center;
   min-height: 44px;
 }
-.price-panel {
-  background: var(--sw-action);
-  color: var(--sw-white);
-  padding: 24px;
-  border-radius: var(--sw-radius-lg);
-  font-size: 0.875rem;
-}
-.price-panel h2,
-.price-panel h3 {
-  color: var(--sw-cream);
-}
-.price-panel h2 {
-  margin-bottom: 24px;
-}
-.price-panel .cta {
-  background: var(--sw-cream);
-  color: var(--sw-blue);
-}
-.price-panel .cta:hover {
-  background: var(--sw-white);
-}
-.price-panel .cta:focus-visible {
-  outline-color: var(--sw-white);
-}
-.price-group p {
-  margin-bottom: 8px;
-}
-.price-group p::first-letter {
-  text-transform: uppercase;
-}
-.price-group ul {
-  padding: 0;
-  list-style: none;
-  margin: 0;
-}
-.price-group li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
-}
-.price-group li + li {
-  margin-top: 8px;
-}
-.price-group strong {
-  font-weight: 400;
-  white-space: nowrap;
-}
-.price-panel .cta {
-  margin-top: 24px;
-}
-.price-group ul + p {
-  margin: 8px 0 0;
-  max-width: 50ch;
-}
 .closing,
 figure {
   padding: 24px;
@@ -357,17 +302,10 @@ address a {
 .about-grid p + p {
   margin-top: 1rem;
 }
-.deck-feature,
 .booking-panel {
   padding: clamp(16px, 4vw, 32px);
   border-radius: var(--sw-radius-lg);
   background: var(--sw-cream);
-}
-.deck-feature img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 1rem auto 0;
 }
 .booking-grid {
   margin-top: 24px;
@@ -458,9 +396,6 @@ address a {
 }
 .chapter-about {
   background: var(--sw-cream);
-}
-.chapter-about .deck-feature {
-  background: var(--sw-bg);
 }
 .chapter-services {
   padding-bottom: 0;
@@ -558,14 +493,6 @@ address a {
     grid-template-columns: 1fr 1fr;
   }
 }
-.price-group a {
-  color: white;
-  display: inline-block;
-  min-height: 28px;
-}
-.price-group a:focus-visible {
-  outline-color: white;
-}
 .hero p:not(.eyebrow) {
   font-size: 1.125rem;
   max-width: 52ch;
@@ -574,21 +501,12 @@ h1,
 h2 {
   text-wrap: balance;
 }
-.chapter-about .deck-feature {
-  background: transparent;
-  border-left: 2px solid var(--sw-peach);
-  padding: 0 0 0 24px;
-  border-radius: 0;
-}
 .eyebrow::before {
   content: "✦";
   height: auto;
   width: auto;
   background: none;
   color: var(--sw-blue);
-}
-.price-panel {
-  padding: clamp(20px, 4vw, 48px);
 }
 .booking-panel {
   background: color-mix(in srgb, var(--sw-peach) 30%, var(--sw-bg));
@@ -647,8 +565,7 @@ button:disabled {
   cursor: default;
 }
 #reset,
-#all,
-[data-expand] {
+#all {
   justify-self: start;
   margin-right: auto;
 }
@@ -678,20 +595,6 @@ button:disabled {
   grid-auto-flow: row;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
-#deck {
-  margin-top: 32px;
-}
-#faces a {
-  padding: 8px;
-  text-align: center;
-}
-#deck img {
-  display: block;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-  max-height: 60vh;
-}
 dialog {
   background: var(--sw-bg);
   border: none;
@@ -713,22 +616,6 @@ dialog::backdrop {
   background: transparent;
   color: var(--sw-text);
 }
-#faces {
-  margin-top: 1.25rem;
-}
-#faces a {
-  display: grid;
-  gap: 12px;
-  justify-items: center;
-  font: 600 1.2rem var(--sw-font-heading);
-  text-decoration: none;
-}
-#faces a img {
-  height: 160px;
-  width: auto;
-  border-radius: 8px;
-  box-shadow: 0 6px 12px #783f3824;
-}
 #deck dialog {
   text-align: center;
 }
@@ -743,4 +630,236 @@ dialog::backdrop {
 }
 #face-name {
   margin-top: 12px;
+}
+.about-grid {
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.about-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  margin-top: 1rem;
+  font-weight: 800;
+}
+#deck {
+  text-align: center;
+  min-width: 0;
+}
+#faces {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 480px;
+  margin: auto;
+  aspect-ratio: 480/310;
+}
+#faces .sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#faces a {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.7rem;
+  width: 25%;
+  text-decoration: none;
+  font-weight: 800;
+}
+#faces img {
+  width: 100%;
+  height: auto;
+  background: white;
+  padding: 5%;
+  border-radius: 8%;
+  box-shadow:
+    0 8px 18px #64324030,
+    0 0 0 1px #783f3826;
+}
+#faces:not(.expanded) a {
+  transform: translateY(-7%);
+  z-index: 2;
+}
+#faces:not(.expanded) a:first-of-type {
+  transform: translate(7%, 6%) rotate(-14deg);
+  z-index: 1;
+}
+#faces:not(.expanded) a:last-of-type {
+  transform: translate(-7%, 6%) rotate(14deg);
+  z-index: 1;
+}
+#faces:not(.expanded) span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+#faces a:is(:hover, :focus-visible) {
+  z-index: 3 !important;
+}
+#faces a:is(:hover, :focus-visible) img {
+  transform: translateY(-6%);
+}
+#faces.expanded {
+  gap: 5%;
+  padding-block: 1.5rem;
+  aspect-ratio: auto;
+}
+#faces.expanded .sky {
+  display: none;
+}
+#faces.expanded a {
+  width: 28%;
+}
+#deck > h3 {
+  margin: 0.5rem auto;
+}
+#deck [data-expand] {
+  background: transparent;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+#deck dialog img {
+  display: block;
+}
+#deck dialog button {
+  max-width: 100%;
+}
+.price-heading {
+  margin-bottom: 1.75rem;
+}
+.price-heading h2 {
+  margin-bottom: 0.6rem;
+}
+.price-panel {
+  background: var(--sw-blue);
+  color: white;
+  padding: clamp(18px, 4vw, 48px);
+  border-radius: var(--sw-radius-lg);
+}
+.price-grid {
+  gap: clamp(24px, 3vw, 44px);
+}
+.price-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.price-group h3 {
+  color: var(--sw-cream);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+}
+.price-group p {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+.price-group ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.price-group li > a,
+.price-group li > div {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 50px;
+  padding: 10px clamp(10px, 1.2vw, 18px);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--sw-blue-deep);
+  background: var(--sw-bg);
+  font-weight: 600;
+}
+.price-group strong {
+  font-size: 1.1rem;
+  font-weight: 850;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.price-group li > a:is(:hover, :focus-visible) {
+  background: var(--sw-cream);
+  outline-color: white;
+}
+.price-group li > a:is(:hover, :focus-visible) svg {
+  transform: translateX(3px);
+}
+.price-group.extras {
+  background: var(--sw-blue-deep);
+  padding: 1.25rem;
+  border-radius: 16px;
+}
+.extras li > div {
+  grid-template-columns: 1fr auto;
+  background: none;
+  color: white;
+  min-height: 32px;
+  padding: 2px 0;
+}
+.extras p {
+  margin-bottom: 8px;
+}
+.price-help {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #ffffff59;
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+}
+.price-help p {
+  font: 600 1.3rem var(--sw-font-heading);
+}
+.price-panel .cta {
+  background: var(--sw-cream);
+  color: var(--sw-blue);
+}
+.price-panel a.cta:is(:hover, :focus-visible) {
+  background: white;
+  outline-color: white;
+}
+@media (max-width: 480px) {
+  .price-group li > a {
+    font-size: 0.875rem;
+    gap: 6px;
+  }
+  .price-group strong {
+    font-size: 1rem;
+  }
+  .price-help .cta {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #faces img,
+  .price-group svg {
+    transition: transform 0.2s ease;
+  }
+}
+@media (min-width: 768px) {
+  .price-group:nth-child(n + 3):not(.extras) {
+    border-top: 1px solid #ffffff45;
+    padding-top: 1.25rem;
+  }
+  .price-group.extras {
+    padding-block: 1rem;
+  }
+  .price-grid {
+    row-gap: 1.6rem;
+  }
 }

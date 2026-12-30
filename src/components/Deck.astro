@@ -9,31 +9,47 @@ const ordered = [...cards].sort(
 
 {
   cards.length > 0 && (
-    <section id="deck">
-      <h3>Kartu dari sesi Sunny Whispers</h3>
-      <label>
-        Kelompok kartu{" "}
-        <select id="suit">
-          <option value="">Semua kartu</option>
-          {suits.map((s) => (
-            <option>{s}</option>
-          ))}
-        </select>
-      </label>
-      <div class="testimonial-controls" hidden>
-        <>
-          <button data-back aria-label="Kartu sebelumnya">
-            ←
-          </button>
-          <button data-forward aria-label="Kartu berikutnya">
-            →
-          </button>
-          <button data-expand aria-expanded="false" aria-controls="faces">
-            Lihat semua
-          </button>
-        </>
+    <section id="deck" aria-label="Kartu dari sesi Sunny Whispers">
+      <div class="deck-filter" hidden>
+        <label>
+          Kelompok kartu{" "}
+          <select id="suit">
+            <option value="">Semua kartu</option>
+            {suits.map((s) => (
+              <option>{s}</option>
+            ))}
+          </select>
+        </label>
       </div>
-      <div class="rail" id="faces">
+      <div id="faces">
+        <svg class="sky" viewBox="0 0 480 310" aria-hidden="true">
+          <ellipse
+            cx="240"
+            cy="164"
+            rx="184"
+            ry="129"
+            fill="var(--sw-peach)"
+            opacity=".65"
+          />
+          <ellipse
+            cx="240"
+            cy="164"
+            rx="220"
+            ry="89"
+            fill="none"
+            stroke="var(--sw-blue)"
+            stroke-width="1.5"
+            transform="rotate(-14 240 164)"
+          />
+          <path
+            fill="var(--sw-blue)"
+            d="M72 15Q73 43 94 44Q73 46 72 73Q70 46 50 44Q70 43 72 15 M430 202Q431 223 447 224Q431 225 430 246Q429 225 413 224Q429 223 430 202"
+          />
+          <path
+            fill="var(--sw-pink)"
+            d="M393 12Q395 30 409 31Q395 33 393 50Q391 33 377 31Q391 30 393 12 M28 118Q30 130 40 131Q30 133 28 145Q26 133 16 131Q26 130 28 118"
+          />
+        </svg>
         {ordered.map((card) => (
           <a href={base + "/deck/" + card.file} data-suit={card.suit}>
             <img
@@ -43,10 +59,14 @@ const ordered = [...cards].sort(
               src={base + "/deck/" + card.file}
               alt={card.alt}
             />
-            {card.name}
+            <span>{card.name}</span>
           </a>
         ))}
       </div>
+      <h3>Wyspell Cat Deck</h3>
+      <button hidden data-expand aria-expanded="false" aria-controls="faces">
+        Jelajahi kartu
+      </button>
       <dialog aria-labelledby="face-name">
         <>
           <button id="close">Tutup</button>
@@ -82,55 +102,44 @@ const ordered = [...cards].sort(
           show(face);
         }),
     );
-    const controls = deck.querySelector<HTMLElement>(".testimonial-controls")!;
-    function syncControls() {
-      const expanded = rail.classList.contains("expanded");
-      controls.hidden = !expanded && rail.scrollWidth <= rail.clientWidth + 1;
-      const items = faces.filter((f) => !f.hidden);
-      modal
-        .querySelectorAll<HTMLButtonElement>("[data-forward],[data-back]")
-        .forEach((btn) => (btn.hidden = items.length < 2));
-    }
-    new ResizeObserver(syncControls).observe(rail);
-    syncControls();
-    filter.onchange = () => {
+    const filters = deck.querySelector<HTMLElement>(".deck-filter")!;
+    const expand = deck.querySelector<HTMLButtonElement>("[data-expand]")!;
+    expand.hidden = false;
+    const applyFilter = () => {
       faces.forEach(
         (face) =>
           (face.hidden = !!filter.value && face.dataset.suit !== filter.value),
       );
-      rail.scrollLeft = 0;
-      syncControls();
+      const single = faces.filter((face) => !face.hidden).length < 2;
+      modal
+        .querySelectorAll<HTMLButtonElement>("[data-forward],[data-back]")
+        .forEach((button) => (button.hidden = single));
+    };
+    filter.onchange = applyFilter;
+    expand.onclick = () => {
+      const open = rail.classList.toggle("expanded");
+      filters.hidden = !open;
+      expand.setAttribute("aria-expanded", String(open));
+      expand.textContent = open ? "Ringkas" : "Jelajahi kartu";
+      filter.value = "";
+      applyFilter();
+      if (open) filter.focus();
     };
     modal.querySelector("button")!.onclick = () => modal.close();
     function step(delta: number) {
       const visible = faces.filter((face) => !face.hidden);
-      if (modal.open)
-        show(
-          visible[
-            (visible.indexOf(current) + delta + visible.length) % visible.length
-          ],
-        );
-      else rail.scrollBy({ left: delta * (visible[0].offsetWidth + 24) });
-    }
-    deck
-      .querySelectorAll("button[data-back],button[data-forward]")
-      .forEach((btn) =>
-        btn.addEventListener("click", () =>
-          step(btn.hasAttribute("data-back") ? -1 : 1),
-        ),
+      show(
+        visible[
+          (visible.indexOf(current) + delta + visible.length) % visible.length
+        ],
       );
-    const expand = deck.querySelector<HTMLButtonElement>("[data-expand]")!;
-    expand.onclick = () => {
-      const open = rail.classList.toggle("expanded");
-      expand.setAttribute("aria-expanded", String(open));
-      syncControls();
-      expand.textContent = open ? "Ringkas" : "Lihat semua";
-      deck
-        .querySelectorAll<HTMLElement>(
-          ".testimonial-controls button:not([data-expand])",
-        )
-        .forEach((btn) => (btn.hidden = open));
-    };
+    }
+    modal
+      .querySelector("[data-back]")!
+      .addEventListener("click", () => step(-1));
+    modal
+      .querySelector("[data-forward]")!
+      .addEventListener("click", () => step(1));
     modal.onkeydown = (e) => {
       if (["ArrowLeft", "ArrowRight"].includes(e.key))
         step(e.key === "ArrowLeft" ? -1 : 1);
