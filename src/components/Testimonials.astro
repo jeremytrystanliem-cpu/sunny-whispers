@@ -20,7 +20,13 @@ import { testimonials } from "../content/testimonials";
             →
           </button>
         </div>
-        <div class="quotes" id="quote-track" tabindex="0" aria-label="Testimoni pelanggan">
+        <div
+          class="quotes"
+          id="quote-track"
+          tabindex="0"
+          role="region"
+          aria-label="Testimoni pelanggan"
+        >
           {testimonials.map((t) => (
             <figure class="testimonial" data-testimonial={t.id}>
               <span class="quote-mark" aria-hidden="true">“</span>
