@@ -4,18 +4,21 @@ import { testimonials } from "../content/testimonials";
 
 {
   testimonials.length > 0 && (
-    <section id="testimoni" class="container section">
-      <>
+    <section id="testimoni" class="section chapter chapter-testimonials">
+      <div class="container">
+        <p class="eyebrow">Cerita mereka</p>
         <h2>Cerita dari pelanggan Sunny Whispers</h2>
+        <p>Pengalaman pelanggan yang dibagikan dengan izin dan tanpa identitas pribadi.</p>
         <div class="quotes">
           {testimonials.map((t) => (
-            <figure>
+            <figure class="testimonial" data-testimonial={t.id}>
+              <span class="quote-mark" aria-hidden="true">“</span>
               <blockquote>{t.quote}</blockquote>
               {t.attribution && <figcaption>{t.attribution}</figcaption>}
             </figure>
           ))}
         </div>
-      </>
+      </div>
     </section>
   )
 }
