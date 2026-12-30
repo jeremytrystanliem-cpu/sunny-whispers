@@ -10,10 +10,13 @@ test("QA01 official channels and rendered variants", async ({ page }) => {
   const links = await page
     .locator("a")
     .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")));
-  expect(links.filter((x) => x?.startsWith("https://")).sort()).toEqual([
-    ...Array(5).fill("https://wa.me/6287717326491"),
-    "https://x.com/sunnywhispers8",
-  ]);
+  expect(links.filter((x) => x?.startsWith("https://wa.me/"))).toHaveLength(5);
+  for (const link of links.filter((x) => x?.startsWith("https://wa.me/"))) {
+    const url = new URL(link!);
+    expect(url.pathname).toBe("/6287717326491");
+    expect(url.searchParams.get("text")).toContain("Halo Sunny Whispers");
+  }
+  expect(links).toContain("https://x.com/sunnywhispers8");
   await expect(page.locator("[data-service] span")).toHaveText([
     "1 pertanyaan",
     "3 kartu / 1 pertanyaan",
