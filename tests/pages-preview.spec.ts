@@ -34,20 +34,19 @@ test("Pages design preview is nontransactional and loads assets", async ({
   await expect(page.locator("body")).not.toContainText(
     /6287717326491|877-1732-6491|@sunnywhispers8|Pembayaran QRIS/,
   );
-  await page.locator("#faces").scrollIntoViewIfNeeded();
-  await page.locator(".lockup").scrollIntoViewIfNeeded();
-  await expect
-    .poll(() =>
-      page.evaluate(() =>
-        Array.from(document.images).every(
-          (img) => img.complete && img.naturalWidth > 0,
+  // WebKit only requests lazy images once each slide enters the viewport.
+  for (const image of await page.locator("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toBeInViewport();
+    await expect
+      .poll(() =>
+        image.evaluate(
+          (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
         ),
-      ),
-    )
-    .toBe(true);
-  await page.evaluate(() =>
-    Promise.all(Array.from(document.images, (img) => img.decode())),
-  );
+      )
+      .toBe(true);
+    await image.evaluate((img: HTMLImageElement) => img.decode());
+  }
   await page.evaluate(() => document.fonts.ready);
   expect(errors).toEqual([]);
   expect(

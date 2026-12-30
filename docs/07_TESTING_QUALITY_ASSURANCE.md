@@ -2,6 +2,12 @@
 
 ## Pembaruan arsip dan foto sesi
 
+Hasil aplikasi c93c43d pada [GitHub Actions](https://github.com/jeremytrystanliem-cpu/sunny-whispers/actions/runs/52696332086) mencatat 135/135 lulus di lima profil termasuk axe. Chromium lokal 54/54 fungsional dan 4/4 Pages. Pohon aksesibilitas mengenali 25 deskripsi, dialog dan tombol Tutup. Zoom browser 100%, 200%, 400% lulus. Audit npm menemukan 0 kerentanan.
+
+Lighthouse mobile lokal menghasilkan performa 88, 99, 99. Median 99 performa, 100 aksesibilitas, 100 praktik terbaik, 66 SEO dengan noindex, LCP 2,012 detik dan CLS 0. Transfer awal 227.344 byte tanpa screenshot testimoni. Run pertama bersamaan dengan pengujian browser lokal.
+
+Pada uji Pages terpisah, WebKit mobile tidak memuat semua gambar di luar layar saat tes langsung menggulir ke footer. Tes kini membuka tiap posisi gambar di carousel lalu memeriksa visibilitas, dimensi alami dan decoding. Hasil terakhir ada pada pemeriksaan Pages PR #6.
+
 Tes galeri kini menggunakan tiga foto asli. Tes mencakup filter, dialog, keyboard, pengembalian fokus, axe dan decoding gambar. Periksa hasil revisi terkini di [PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6). Pengukuran b529e2f di bawah mendahului integrasi screenshot.
 
 ## Kandidat tinjauan klien · 30 Desember 2026

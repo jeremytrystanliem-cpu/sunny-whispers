@@ -2,6 +2,8 @@
 
 ## Pembaruan arsip dan foto sesi
 
+Uji langsung melalui [GitHub Actions](https://github.com/jeremytrystanliem-cpu/sunny-whispers/actions/runs/52696332086) lulus untuk c93c43d. Bundle dan data gambar cocok dengan build, HTTPS, CSP, kebijakan referrer, noindex, menu mobile, kalkulator, dialog testimoni dan 404 berfungsi. Tidak ada pesan atau pembayaran dikirim. Hasil ini berlaku untuk host tinjauan.
+
 Host tinjauan dari pemilik adalah https://sunny-whispers.jeremytrystanliem.workers.dev/. Workflow PR cabang fitur menjalankan scripts/check-workers.mjs setelah build untuk memeriksa bundle, media, HTTPS, header, noindex, navigasi, kalkulator, dialog dan 404 tanpa mengirim pesanan. Gunakan hasil langkah smoke test pada SHA terbaru. Pages mengecualikan folder feedback.
 
 ## Kandidat tinjauan klien · 30 Desember 2026
