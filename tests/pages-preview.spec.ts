@@ -18,6 +18,9 @@ test("Pages design preview is nontransactional and loads assets", async ({
     "noindex, nofollow",
   );
   await expect(page.locator("main")).toContainText("bukan penawaran layanan");
+  await expect(page.locator("body")).not.toContainText(
+    /Contoh CTA|Contoh alur|Contoh penutup|Contoh pembayaran/,
+  );
   await expect(page.locator("#faq")).toContainText("Wyspell Cat Deck");
   await expect(page.locator("#faq")).toContainText("tidak menerima pembayaran");
   await expect(page.locator("#layanan")).toContainText("referensi desain");
