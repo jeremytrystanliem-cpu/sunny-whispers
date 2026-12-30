@@ -1,6 +1,9 @@
 ---
-import { site } from "../content/site";
-const { label = "Pesan via WhatsApp" } = Astro.props;
+import { whatsappLink } from "../content/site";
+const {
+  label = "Pesan via WhatsApp",
+  message = "Halo Sunny Whispers! Aku tertarik memesan tarot reading. Boleh minta informasi layanan dan cara pemesanannya?",
+} = Astro.props;
 ---
 
 {
@@ -9,7 +12,7 @@ const { label = "Pesan via WhatsApp" } = Astro.props;
       {label}
     </span>
   ) : (
-    <a class="cta" href={site.whatsapp}>
+    <a class="cta" href={whatsappLink(message)}>
       {label}
     </a>
   )
