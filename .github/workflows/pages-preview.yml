@@ -83,7 +83,7 @@ jobs:
           assert not (root / "src").exists()
           assert not any(p.suffix == ".map" for p in root.rglob("*"))
           PY
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7.0.2
         with:
           name: sunny-whispers-pages-preview
           path: dist

@@ -1,5 +1,11 @@
 # Sunny Whispers — UI/UX Design
 
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Referensi visual berupa ekspor Figma yang dilampirkan. File Figma langsung tidak dapat diakses. Hero dua kolom berubah menjadi susunan vertikal di bawah 768 px. Header mempertahankan tombol ikon berlabel Menu, Escape dan perpindahan fokus. Bagian tentang dan testimoni berlatar krem, daftar harga memakai biru, kalkulator memakai peach muda. Langkah pemesanan bernomor, FAQ menggunakan disclosure bawaan browser. Kutipan dapat digeser, dinavigasi dengan tombol atau dibuka sekaligus tanpa autoplay. Tinjauan visual tersedia di docs/rc/.
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 Versi 0.3 | 29 Desember 2026 | Baseline internal disetujui; high-fidelity PROPOSED
 
 ## 1. Design Overview

@@ -1,5 +1,15 @@
 # Sunny Whispers — Assets & Content
 
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Persetujuan pemilik meliputi 40 referensi dan artwork Wyspell. Dari 21 entri transkripsi di src/content/testimonials.ts pada 9461fdf, pertahankan satu kutipan per 16 ID. T07 dan T12 berulang, T11 memiliki potongan lebih pendek, T08 dan T09 masing-masing punya kutipan kedua yang disisihkan agar satu sumber tidak dihitung dua kali. Tidak ada penggabungan teks. Register menunjukkan evaluasi teks saja. Akses Google Drive ditolak HTTP 403 sehingga 0 dari 40 PNG diperiksa ulang. Konteks dan duplikasi antargambar belum terverifikasi. Simpan percakapan, bukti izin dan pemetaan ke nama berkas di luar Git.
+
+Belum ada gambar muka kartu yang dapat diverifikasi. Seluruh 22 Major Arcana dan masing-masing 14 kartu Cups, Wands, Swords dan Pentacles masih diperlukan. Nama cetak menunggu sumber. Akses ke Wyspell, Kickstarter, Amazon, Aeclectic dan YouTube diblokir jaringan sebelum katalog dapat diperiksa. Arsip aset proyek memuat grafis merek, tanpa berkas muka kartu. Hero WebP, lockup footer, favicon dan JPEG sosial tetap memakai paket finalisasi Room 06 beserta keterangan asal di laporan 06. Jangan gunakan logo untuk mewakili kartu.
+
+Untuk setiap kartu, cocokkan edisi, nama dan suit dengan sumber asli. Catat sumber publik atau ID arsip privat tanpa kredensial pada field source, ekspor ke public/deck/ sebagai WebP atau AVIF tanpa metadata pribadi dan tanpa perubahan rasio. Isi file, dimensi, alt dan featured di src/content/deck.ts. Periksa crop dan navigasi pada gambar asli sebelum rilis.
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 **Versi:** 0.2 | **Tanggal:** 29 Desember 2026 | **Status:** draft internal, siap untuk wireframe konseptual; belum siap publikasi.
 
 ## 1. Assets & Content Overview
@@ -72,7 +82,7 @@ Semua teks berikut PROPOSED, bahasa Indonesia sebagai default kerja; fakta konta
 C05 dapat menggunakan transkripsi §4; C09 hanya digunakan jika ada testimoni lolos izin. C04 merupakan positioning usulan, bukan klaim hasil. C06 tidak menyatakan afiliasi dengan pembuat deck. Tidak menampilkan nama/wajah reader. CTA: https://wa.me/6287717326491 ; X: https://x.com/sunnywhispers8 . Link belum diuji. Pesan prefilled tidak ditetapkan. FAQ tidak direkomendasikan saat ini karena informasi inti sudah tercakup; bila dibutuhkan, gunakan hanya fakta resmi (kanal reading, pembayaran, cara menghubungi). Tidak membuat FAQ kebijakan yang belum diketahui.
 
 ## 6. Testimonial Register
-Register internal, bukan konten publik. 40 slot administratif, belum dipetakan ke 40 file asli; ID bukan bukti file telah dibaca. Seluruh status izin TBD, bukan ditolak atau disetujui. Tidak ada kutipan atau rating yang dapat direkomendasikan sekarang.
+Izin publikasi telah dikonfirmasi pemilik untuk semua sumber. LIVE berarti kutipan anonim masuk build fungsional. HOLD menunggu peninjauan sumber. Inspeksi Teks merujuk pada transkripsi repositori, tanpa konfirmasi visual PNG.
 
 | ID | Sumber terpetakan | Inspeksi | Kategori | Izin | Sanitasi | Publikasi |
 |---|---|---|---|---|---|---|

@@ -1,5 +1,30 @@
 # Room 07 — Testing & Quality Assurance
 
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Revisi aplikasi b529e2f. Node 24.22.3. npm ci, validasi konten, Astro check (0 error, warning atau hint), ESLint, Prettier, build statis dan npm audit (0 kerentanan) lulus. [Website checks](https://github.com/jeremytrystanliem-cpu/sunny-whispers/actions/runs/52693234097) melaporkan 130 uji lulus di Chromium, Firefox, WebKit, emulasi Chrome mobile dan Safari mobile.
+
+Cakupan mencakup 13 lebar 320–1920 px, teks 200%, preferensi gerakan terbatas, navigasi keyboard, Escape dan fokus, harga, 28 kombinasi pemesanan beserta pesan, reset, testimoni, FAQ, aset, kebijakan jaringan, noindex, header, 404 dan axe. Data kontrol galeri disisipkan hanya pada DOM pengujian untuk memeriksa filter, tampilan penuh, dialog, tombol panah dan pengembalian fokus. Belum ada validasi kualitas gambar kartu, gestur pada perangkat asli, zoom browser 400% atau pembaca layar manual. Tinjauan screenshot 375, 768 dan 1440 px tersedia di [rc](rc/). Hero dan footer utuh, daftar harga berganti dari satu ke dua kolom.
+
+### Lighthouse 12.8.2 mobile
+
+Build fungsional lokal, Chromium headless, simulasi mobile bawaan. Transfer awal 145.782 byte. Noindex sengaja dipertahankan selama tinjauan.
+
+| Pengukuran | Performa | Aksesibilitas | Praktik terbaik | SEO | LCP detik | CLS |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 99 | 100 | 100 | 66 | 1,704 | 0 |
+| 2 | 92 | 100 | 100 | 66 | 1,840 | 0 |
+| 3 | 95 | 100 | 100 | 66 | 1,718 | 0 |
+| Median | 95 | 100 | 100 | 66 | 1,718 | 0 |
+
+Pengukuran kedua di bawah target performa. Median memenuhi target. Hasil lokal perlu diukur ulang setelah artwork tersedia dan pada host aktual. Persetujuan klien dan peluncuran belum diberikan.
+
+[Validasi Pages](https://github.com/jeremytrystanliem-cpu/sunny-whispers/actions/runs/52693227414) lulus untuk b529e2f, termasuk pengulangan 130 uji fungsional, 10 uji Pages dan pemeriksaan artefak. Langkah deploy dilewati. Peringatan Node 20 pada upload-artifact v4 ditindaklanjuti dengan v7.0.2.
+
+Lokal, CDN Playwright mengembalikan HTTP 403. Chromium sistem digunakan untuk dua profil. Satu timeout pada 1920 px terjadi selama rebuild bersamaan. Eksekusi ulang terpisah lulus 52/52 fungsional dan 4/4 Pages. Angka lokal tumpang tindih dengan CI.
+
+Riwayat pengujian sebelumnya tetap tersedia di bawah.
+
 29 Desember 2026 · [Draft PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6) · `feature/website-mvp` → `develop`
 
 ## 1. Ringkasan

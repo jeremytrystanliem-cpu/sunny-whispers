@@ -1,5 +1,13 @@
 # Room 08 — Temporary preview preparation
 
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Target tinjauan fungsional adalah Workers Free dari feature/website-mvp di root, Node 24.22.3, npm run build tanpa PAGES_PREVIEW, npx wrangler deploy melalui integrasi pemilik. wrangler.jsonc menyajikan dist dengan 404-page. GitHub melaporkan Workers Builds sukses untuk b529e2f dengan versi 53c376b6-f37b-4492-9ac0-8f4d6ed67159. Hasil build tidak membuktikan URL aktif. Host workers.dev tidak ditemukan dalam hasil integrasi atau repositori. Cocokkan versi aktif dan uji HTTPS, CSP, noindex, 404, aset, tautan dan pesanan pada host sebenarnya sebelum serah terima. Untuk rollback pilih versi terverifikasi sebelumnya di Workers.
+
+Pages tetap terpisah dengan PAGES_PREVIEW=1. Push validasi tidak memublikasikan Pages. PR #6 tetap draft ke develop. Domain resmi dan peluncuran masih ditunda. Status CI per SHA tersedia di PR.
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 Owner authorized public preview, not production release. Baseline 6817a6c. Repository public, default main, PR #6 remains draft. Pages-specific build: `PAGES_PREVIEW=1 npm run build`; default build unchanged. Base /sunny-whispers and site origin configured only for preview. Root asset URLs and home links adjusted. Both HTML pages retain noindex. Testimonials source is empty.
 
 Workflow pages-preview.yml runs validation on feature branch pushes and defines manual dispatch. It uploads dist only, with seven-day retention. Visual review variant now disables booking CTA, removes contact links and payment instructions, hides testimonials and adds a notice. Prices remain as design references. A manual publish input gates the deploy job after validation. GitHub Pages commercial-use eligibility still requires confirmation; do not publish if the review variant is not eligible. Manual dispatch also requires workflow on default branch; no main changes or merge authorized. GitHub Pages cannot reproduce the custom HTTP headers in public/_headers; noindex meta is not access control. Target URL (not deployed): https://jeremytrystanliem-cpu.github.io/sunny-whispers/.

@@ -1,5 +1,13 @@
 # Room 06 — Website Development
 
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Implementasi b529e2f melanjutkan 9461fdf. Navbar, bagian tentang, harga, kalkulator, testimoni, panduan empat langkah dan FAQ sudah terintegrasi. Sepuluh harga dan deskripsi Inggris Love Package dipertahankan. Tautan WhatsApp memakai pesan sesuai konteks. Prettier dijalankan pada kode aktual. Uji baru mencakup semua kombinasi, pratinjau, reset, kutipan, FAQ dan mekanisme galeri. Lihat 03 untuk batas verifikasi konten, 07 untuk hasil dan 08 untuk hosting.
+
+[Mobile](rc/mobile.png) · [Tablet](rc/tablet.png) · [Desktop](rc/desktop.png)
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 **Pratinjau internal, 29 Desember 2026.** [Draft PR #6](https://github.com/jeremytrystanliem-cpu/sunny-whispers/pull/6)
 dari `feature/website-mvp` ke `develop`. Belum ada persetujuan client atau deployment.
 
