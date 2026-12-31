@@ -40,6 +40,18 @@ try {
     (await page.locator(".price-help .cta").innerText()).trim(),
     "Ask ! ♡",
   );
+  assert.deepEqual(
+    (await page.locator(".cta, #booking-send").allTextContents()).map((text) =>
+      text.trim(),
+    ),
+    [
+      "Book on WhatsApp",
+      "Book your session now!",
+      "Ask ! ♡",
+      "Continue on WhatsApp",
+      "Chat with us on WhatsApp",
+    ],
+  );
   assert.equal(page.url(), host + "/");
   assert.match(
     await page.locator("meta[name=robots]").getAttribute("content"),

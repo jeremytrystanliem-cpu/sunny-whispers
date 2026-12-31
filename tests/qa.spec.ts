@@ -6,7 +6,15 @@ test("QA01 official channels and rendered variants", async ({ page }) => {
     "WhatsApp: +62 877-1732-6491",
     "X: @sunnywhispers8",
   ]);
-  await expect(page.locator(".cta")).toHaveCount(4);
+  await expect(
+    page.locator(".cta:lang(en), #booking-send:lang(en)"),
+  ).toHaveText([
+    "Book on WhatsApp",
+    "Book your session now!",
+    "Ask ! ♡",
+    "Continue on WhatsApp",
+    "Chat with us on WhatsApp",
+  ]);
   const links = await page
     .locator("a")
     .evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")));

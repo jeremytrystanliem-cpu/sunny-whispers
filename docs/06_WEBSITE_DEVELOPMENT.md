@@ -121,3 +121,8 @@ Fixed the four Prettier failures in the baseline; refined the Pages-only copy an
 Hero dan About Sunny mengikuti naskah bilingual dari client. Tombol “Book your session now!” dan “Ask ! ♡” di bawah Additional Cards mengarah ke WhatsApp pada versi interaktif. Nama aksesibel menyebut tujuan tautan. FAQ tetap menjelaskan Wyspell Cat Deck dan kanal sesi. Instruksi pemesanan dan pembayaran tetap dalam bahasa Indonesia. Sepuluh harga dan isi testimoni tidak berubah.
 
 Build, validasi konten, Astro check, ESLint dan pemeriksaan format lulus. Audit npm melaporkan 0 kerentanan. Tangkapan layar desktop, tablet dan ponsel diperbarui di `docs/rc/`.
+
+### CTA WhatsApp
+
+- [x] Kelima tombol menggunakan bahasa Inggris. Nomor, pesan otomatis dan alur booking tetap sama.
+- [x] Build, validasi konten, pemeriksaan tipe, lint, format dan empat tes Chromium untuk CTA dan booking lulus di desktop dan mobile. Screenshot di `docs/rc/` diperbarui.
