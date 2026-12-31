@@ -29,7 +29,13 @@ test("QA01 official channels and rendered variants", async ({ page }) => {
     "3 kartu",
     "6 kartu",
   ]);
-  await expect(page.locator(".hero")).toContainText(
+  await expect(page.locator(".hero h1")).toHaveText(
+    "A little corner for the questions on your mind.",
+  );
+  await expect(page.locator(".hero .cta")).toHaveText("Book your session now!");
+  await expect(page.locator(".price-help p")).toHaveText("Need help choosing?");
+  await expect(page.locator(".price-help .cta")).toHaveText("Ask ! ♡");
+  await expect(page.locator("#faq")).toContainText(
     "Pemesanan dan sesi reading dilakukan melalui WhatsApp.",
   );
   await expect(page.locator("#cara-pesan")).toContainText(

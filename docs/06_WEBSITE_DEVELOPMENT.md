@@ -115,3 +115,9 @@ SEO karena noindex yang disengaja. Hasil lab tidak mengukur INP lapangan.
 ### Pages visual review follow-up (30 Dec 2026 WIB)
 
 Fixed the four Prettier failures in the baseline; refined the Pages-only copy and disabled controls and added dedicated prefixed-path regression checks. The normal build retains the original requirements. See Room 08 for deployment gating and verified checks; hosted browser tests and live smoke tests are pending.
+
+### Revisi bahasa dari client
+
+Hero dan About Sunny mengikuti naskah bilingual dari client. Tombol “Book your session now!” dan “Ask ! ♡” di bawah Additional Cards mengarah ke WhatsApp pada versi interaktif. Nama aksesibel menyebut tujuan tautan. FAQ tetap menjelaskan Wyspell Cat Deck dan kanal sesi. Instruksi pemesanan dan pembayaran tetap dalam bahasa Indonesia. Sepuluh harga dan isi testimoni tidak berubah.
+
+Build, validasi konten, Astro check, ESLint dan pemeriksaan format lulus. Audit npm melaporkan 0 kerentanan. Tangkapan layar desktop, tablet dan ponsel diperbarui di `docs/rc/`.

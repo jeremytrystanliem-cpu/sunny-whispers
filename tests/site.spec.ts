@@ -38,7 +38,15 @@ test("rendered prices, channels and privacy", async ({ page, baseURL }) => {
   );
   await expect(page.locator("#faq")).toContainText("Wyspell Cat Deck");
   await expect(page.locator("#faq")).toContainText("QRIS");
-  await expect(page.locator("#tentang")).toContainText("Wyspell Cat Deck");
+  await expect(page.locator("#tentang h2")).toHaveText(
+    "Sunny is a little space for all your stories and reflections.",
+  );
+  await expect(page.locator("#tentang")).toContainText(
+    "Setiap reading dimulai dari cerita dan pertanyaanmu.",
+  );
+  await expect(page.locator("#tentang")).toContainText(
+    "Because sometimes, all we need is a little guidance.",
+  );
   await expect(page.locator("#cara-pesan")).toContainText("Pembayaran QRIS");
   await expect(
     page.locator('a[href^="https://wa.me/6287717326491?text="]').last(),

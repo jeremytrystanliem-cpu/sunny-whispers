@@ -24,18 +24,16 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     }
     <section class="container section hero">
       <div>
-        <p class="eyebrow">Tarot reading</p>
-        <h1>Sebuah ruang kecil untuk merenung lewat tarot.</h1>
-
-        <p>
-          {
-            visualReview
-              ? "Kenali dunia tarot Sunny Whispers dan temukan ruang untuk melihat ceritamu dari sudut pandang lain."
-              : "Kenali layanan tarot reading Sunny Whispers. Pemesanan dan sesi reading dilakukan melalui WhatsApp."
-          }
+        <p class="eyebrow" lang="en">Tarot reading</p>
+        <h1 lang="en">A little corner for the questions on your mind.</h1>
+        <p lang="en">
+          Curious about love, career, or what the future holds? Let the cards
+          help you explore the possibilities and find a little clarity.
         </p>
         <div class="actions">
           <WhatsAppLink
+            lang="en"
+            label="Book your session now!"
             message="Halo Sunny Whispers! Aku ingin memulai sesi tarot reading. Bagaimana cara memesannya?"
           /><a href="#layanan">Lihat layanan &amp; harga</a>
         </div>
@@ -55,18 +53,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <div class="container">
         <div class="about-grid">
           <div>
-            <p class="eyebrow">Tentang Sunny Whispers</p>
-            <h2>Ruang untuk cerita dan refleksi</h2>
+            <p class="eyebrow" lang="en">ABOUT SUNNY</p>
+            <h2 lang="en">
+              Sunny is a little space for all your stories and reflections.
+            </h2>
             <p>
-              Kamu bisa mulai dari satu hal yang sedang memenuhi pikiranmu.
-              Ceritakan saat sesi reading, lalu kita bahas bersama sambil
-              melihat kartu yang muncul.
+              Setiap reading dimulai dari cerita dan pertanyaanmu. <span
+                lang="en"
+              >
+                Feel free to share what's on your mind, whether it's about love,
+                career, or anything you've been wondering about.
+              </span>
             </p>
-            <p>
-              Di Sunny Whispers, ilustrasi kucing dan simbol dalam <strong>
-                {site.deck}
-              </strong> menemani kamu melihat cerita dari sudut pandang lain. Tarot
-              di sini menjadi teman untuk merenung, bukan penentu masa depan.
+            <p lang="en">
+              Through the cards let's explore different perspectives, uncover
+              possibilities, and find a little clarity along the way.
+            </p>
+            <p lang="en">
+              <em>Because sometimes, all we need is a little guidance.</em>
             </p>
             <a class="about-link" href="#layanan">
               Temukan layanan yang cocok <span aria-hidden="true">↓</span>
@@ -92,7 +96,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <Services /><Booking />
     </div>{!visualReview && <Testimonials />}
     <section id="cara-pesan" class="container section chapter-process">
-      <p class="eyebrow">Langkah berikutnya</p>
+      <p class="eyebrow" lang="en">How it works</p>
       <h2>Cara pesan</h2>
       {
         visualReview ? (
@@ -123,11 +127,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       }
     </section>
     <section id="faq" class="container section faq chapter-faq">
-      <p class="eyebrow">Sebelum reading</p>
+      <p class="eyebrow" lang="en">Before your reading</p>
       <h2>Pertanyaan umum</h2>
       <details>
         <summary>Deck apa yang digunakan?</summary><p>
-          Sunny Whispers menggunakan Wyspell Cat Deck.
+          Sunny Whispers menggunakan {site.deck}.
         </p>
       </details>
       <details>
@@ -135,7 +139,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           {
             visualReview
               ? "Sesi reading tidak tersedia pada halaman demonstrasi ini."
-              : "Seluruh sesi reading ditangani langsung melalui WhatsApp."
+              : "Pemesanan dan sesi reading dilakukan melalui WhatsApp."
           }
         </p>
       </details>
@@ -151,7 +155,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     </section>
     <section class="container section">
       <div class="closing">
-        <h2>Ada yang ingin ditanyakan?</h2><WhatsAppLink
+        <h2 lang="en">Still have questions?</h2><WhatsAppLink
           label="Tanya via WhatsApp"
           message="Halo Sunny Whispers! Aku ingin bertanya tentang layanan tarot reading."
         />

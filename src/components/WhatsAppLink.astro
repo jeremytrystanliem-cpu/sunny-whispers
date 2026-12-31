@@ -1,6 +1,7 @@
 ---
 import { whatsappLink } from "../content/site";
 const {
+  lang = "id",
   label = "Pesan via WhatsApp",
   message = "Halo Sunny Whispers! Aku tertarik memesan tarot reading. Boleh minta informasi layanan dan cara pemesanannya?",
 } = Astro.props;
@@ -8,11 +9,16 @@ const {
 
 {
   import.meta.env.BASE_URL.startsWith("/sunny-whispers") ? (
-    <span class="cta" role="link" aria-disabled="true">
+    <span lang={lang} class="cta" role="link" aria-disabled="true">
       {label}
     </span>
   ) : (
-    <a class="cta" href={whatsappLink(message)}>
+    <a
+      class="cta"
+      lang={lang}
+      aria-label={lang === "en" ? label + " via WhatsApp" : undefined}
+      href={whatsappLink(message)}
+    >
       {label}
     </a>
   )

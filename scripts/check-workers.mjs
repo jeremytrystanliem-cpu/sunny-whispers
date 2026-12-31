@@ -32,6 +32,14 @@ try {
     assert.ok(i < 5, "Workers has not served the expected review bundle");
     await delay(10000);
   }
+  assert.equal(
+    (await page.locator(".hero h1").innerText()).trim().replace(/\s+/g, " "),
+    "A little corner for the questions on your mind.",
+  );
+  assert.equal(
+    (await page.locator(".price-help .cta").innerText()).trim(),
+    "Ask ! ♡",
+  );
   assert.equal(page.url(), host + "/");
   assert.match(
     await page.locator("meta[name=robots]").getAttribute("content"),

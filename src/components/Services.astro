@@ -8,13 +8,13 @@ const groups = [...new Set(services.map((s) => s.group))];
 
 <section id="layanan" class="container section">
   <div class="price-heading">
-    <p class="eyebrow">Pilih reading</p>
+    <p class="eyebrow" lang="en">Find your reading</p>
     <h2>Layanan &amp; harga</h2>
     <p>
       {
         visualReview
           ? "Harga adalah referensi desain, bukan penawaran."
-          : "Pilih baris harga untuk melihat rincian dan menghitung total pesananmu."
+          : "Ketuk harga untuk memilih layanan dan melihat estimasi totalnya."
       }
     </p>
   </div>
@@ -30,8 +30,9 @@ const groups = [...new Set(services.map((s) => s.group))];
       }
     </div>
     <div class="price-help">
-      <p>Masih bingung memilih layanan?</p><WhatsAppLink
-        label="Tanya via WhatsApp"
+      <p lang="en">Need help choosing?</p><WhatsAppLink
+        lang="en"
+        label="Ask ! ♡"
         message="Halo Sunny Whispers! Aku sudah melihat daftar harga. Boleh bantu memilih layanan yang sesuai?"
       />
     </div>
