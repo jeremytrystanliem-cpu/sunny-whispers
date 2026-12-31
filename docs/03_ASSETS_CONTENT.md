@@ -1,5 +1,25 @@
 # Sunny Whispers — Assets & Content
 
+## Revisi Tentang tanpa foto kartu
+
+Pemilik meminta tiga foto sesi dihapus dari situs. Gambar The Tower, Six of Swords dan Nine of Wands tidak lagi dikirim dalam build. Galeri kartu tidak diperlukan untuk tampilan ini. Nama Wyspell Cat Deck tetap disebut dalam pengantar.
+
+Catatan galeri berikut bersifat historis.
+
+## Revisi tampilan kartu dan layanan
+
+Lima lembar referensi yang diberikan pemilik memperlihatkan Major Arcana, Cups, Pentacles, Swords dan Wands. Siluet, ilustrasi dan nama The Tower, Six of Swords dan Nine of Wands pada foto sesi sesuai dengan referensi visual. Situs memakai tiga foto tersebut. Berkas lembar asli tidak tersedia di area kerja. [Kampanye Wyspell](https://www.kickstarter.com/projects/wyspell/catarot-tarot-deck-by-wyspell) tidak dapat diakses dari jaringan ini (403). Sampel dari tiga koleksi publik bernama CATAROT berbeda dari referensi dan tidak dipakai. Sisa 75 muka kartu belum tersedia.
+
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Pemilik mengizinkan publikasi seluruh 40 referensi dan penggunaan artwork Wyspell. Semua poster 1080 × 1350 diperiksa secara visual. 39 berkas unik berdasarkan SHA-256. T06 dan T20 identik, T14 dan T18 mengulang percakapan. Pilihan akhir berisi 25 cuplikan gambar anonim dari 25 poster. Angka ini tidak menyatakan jumlah pelanggan. Sisanya disisihkan karena duplikasi, konteks privat, transaksi, bahasa atau tidak ada pesan yang aman dan bermakna secara mandiri. Hanya piksel pesan terpilih yang disimpan dalam WebP lossless. Timestamp di tepi dibuang secara permanen. Atribut alt memberi akses ke isi pesan. Arsip asli, kontak dan bukti izin tetap di luar Git.
+
+Poster pertama memuat foto sesi. Tiga muka kartu utuh diekstrak dengan koreksi perspektif. The Tower (88 × 146), Six of Swords (104 × 173) dan Nine of Wands (103 × 172) tampil sebagai foto sesi beresolusi kecil. Edisi cetak belum dapat dibandingkan dengan katalog Wyspell. Kartu lain di foto terpotong atau tertutup. Belum tersedia 21 Major Arcana, 14 Cups, 13 Wands, 13 Swords dan 14 Pentacles. Koneksi ke situs Wyspell, Kickstarter, Amazon dan YouTube ditolak proxy. Pencarian kode publik GitHub tidak menemukan set asli. Hero, lockup, favicon dan gambar sosial tetap memakai aset Room 06.
+
+Untuk setiap kartu, cocokkan edisi, nama dan suit dengan sumber asli. Catat sumber publik atau ID arsip privat tanpa kredensial pada field source, ekspor ke public/deck/ sebagai WebP atau AVIF tanpa metadata pribadi dan tanpa perubahan rasio. Isi file, dimensi, alt dan featured di src/content/deck.ts. Periksa crop dan navigasi pada gambar asli sebelum rilis.
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 **Versi:** 0.2 | **Tanggal:** 29 Desember 2026 | **Status:** draft internal, siap untuk wireframe konseptual; belum siap publikasi.
 
 ## 1. Assets & Content Overview
@@ -72,50 +92,50 @@ Semua teks berikut PROPOSED, bahasa Indonesia sebagai default kerja; fakta konta
 C05 dapat menggunakan transkripsi §4; C09 hanya digunakan jika ada testimoni lolos izin. C04 merupakan positioning usulan, bukan klaim hasil. C06 tidak menyatakan afiliasi dengan pembuat deck. Tidak menampilkan nama/wajah reader. CTA: https://wa.me/6287717326491 ; X: https://x.com/sunnywhispers8 . Link belum diuji. Pesan prefilled tidak ditetapkan. FAQ tidak direkomendasikan saat ini karena informasi inti sudah tercakup; bila dibutuhkan, gunakan hanya fakta resmi (kanal reading, pembayaran, cara menghubungi). Tidak membuat FAQ kebijakan yang belum diketahui.
 
 ## 6. Testimonial Register
-Register internal, bukan konten publik. 40 slot administratif, belum dipetakan ke 40 file asli; ID bukan bukti file telah dibaca. Seluruh status izin TBD, bukan ditolak atau disetujui. Tidak ada kutipan atau rating yang dapat direkomendasikan sekarang.
+Izin publikasi telah dikonfirmasi pemilik untuk semua sumber. LIVE berarti kutipan anonim masuk build fungsional. HOLD menunggu peninjauan sumber. Inspeksi Visual mencakup seluruh poster PNG. LIVE menandai potongan screenshot yang sudah disanitasi. HOLD berarti tidak ditampilkan.
 
 | ID | Sumber terpetakan | Inspeksi | Kategori | Izin | Sanitasi | Publikasi |
 |---|---|---|---|---|---|---|
-| T-01 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-02 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-03 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-04 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-05 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-06 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-07 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-08 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-09 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-10 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-11 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-12 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-13 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-14 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-15 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-16 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-17 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-18 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-19 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-20 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-21 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-22 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-23 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-24 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-25 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-26 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-27 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-28 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-29 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-30 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-31 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-32 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-33 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-34 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-35 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-36 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-37 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-38 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-39 | TBD | Belum | TBD | TBD | Belum | HOLD |
-| T-40 | TBD | Belum | TBD | TBD | Belum | HOLD |
+| T-01 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-02 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-03 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-04 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-05 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-06 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-07 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-08 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-09 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-10 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-11 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-12 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-13 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-14 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-15 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-16 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-17 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-18 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-19 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-20 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-21 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-22 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-23 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-24 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-25 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-26 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-27 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-28 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-29 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-30 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-31 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-32 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-33 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-34 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-35 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-36 | PNG | Visual | Tidak dipilih | Ya | — | HOLD |
+| T-37 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-38 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-39 | PNG | Visual | Anonim | Ya | Ya | LIVE |
+| T-40 | PNG | Visual | Anonim | Ya | Ya | LIVE |
 
 Prosedur: petakan ID ke sumber privat dan cek duplikasi; baca konteks lengkap; kategorikan hanya berdasarkan isi aktual (usulan kategori: komunikasi, pengalaman reading, kejelasan penyampaian, pengalaman pemesanan, lainnya); jangan menyimpulkan akurasi tarot dari testimoni. Pilih kutipan relevan, beragam, dapat dipahami tanpa konteks sensitif dan tidak menyesatkan. Simpan teks asli di ruang privat, usulkan redaksi minimal, minta izin atas versi final, kanal website, atribusi dan cakupan penggunaan. Jangan mengubah makna, membuat komposit atau mengarang nama/avatar/rating. Catat bukti izin, tanggal, versi kutipan, status penarikan, reviewer dan ID ekspor di register privat. Jika izin ditarik, hapus versi publik dan perbarui cache/build. Utamakan teks HTML; screenshot hanya jika perlu, redaksi permanen nama, avatar, handle, nomor, waktu/isi sensitif dan metadata; sediakan ekuivalen teks yang disetujui. Jangan memasukkan tautan sumber privat ke build publik. Jumlah tampil diputuskan room 04 setelah seleksi; tidak ada kuota fiktif.
 

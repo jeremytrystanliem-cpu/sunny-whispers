@@ -1,0 +1,26 @@
+---
+import { whatsappLink } from "../content/site";
+const {
+  label = "Book on WhatsApp",
+  message = "Halo Sunny Whispers! Aku tertarik memesan tarot reading. Boleh minta informasi layanan dan cara pemesanannya?",
+} = Astro.props;
+---
+
+{
+  import.meta.env.BASE_URL.startsWith("/sunny-whispers") ? (
+    <span lang="en" class="cta" role="link" aria-disabled="true">
+      {label}
+    </span>
+  ) : (
+    <a
+      class="cta"
+      lang="en"
+      aria-label={
+        label.includes("WhatsApp") ? undefined : label + " via WhatsApp"
+      }
+      href={whatsappLink(message)}
+    >
+      {label}
+    </a>
+  )
+}

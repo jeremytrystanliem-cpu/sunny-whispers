@@ -1,5 +1,13 @@
 # Sunny Whispers — Software Architecture
 
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Harga dari src/content/services.json dirender Astro ke daftar harga dan opsi select. Perhitungan lokal tanpa persistensi. Pesan dibentuk sekali, ditampilkan dengan textContent dan dikodekan untuk wa.me. Kontak footer tetap berfungsi tanpa JavaScript. Base /sunny-whispers/ membatasi Pages ke simulasi lokal tanpa kontak, pembayaran, tombol kirim atau testimoni.
+
+Deck.astro mengurutkan featured lebih dulu, merender gambar lokal lazy dengan dimensi eksplisit, menyaring berdasarkan suit dan memakai dialog modal dengan tombol panah, sentuhan dan Escape. Data kosong menghilangkan seluruh bagian galeri. Tidak ada pengambilan gambar eksternal atau pembacaan otomatis.
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 **Versi:** 1.1 | **Tanggal:** 29 Desember 2026 | **Status:** baseline teknis internal final untuk handoff bersyarat; design gate belum lulus. Tidak ada implementasi website.
 
 ## 1. Sumber dan batas scope

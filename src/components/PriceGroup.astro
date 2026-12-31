@@ -1,0 +1,75 @@
+---
+interface Props {
+  group: string;
+  items: { id: string; variant: string; priceIDR: number }[];
+}
+const { group, items } = Astro.props;
+const [name] = group.replace(")", "").split(" (");
+const hints: Record<string, string> = {
+  "Yes or No": "Jawaban singkat untuk satu pertanyaan.",
+  "General Reading": "Pilih jumlah kartu untuk membahas satu pertanyaan.",
+  "Reading Session": "Pilih durasi untuk sesi reading.",
+  "Career Reading": "Untuk pertanyaan seputar pekerjaan dan karier.",
+  "Additional Cards": "Opsional, ditambahkan ke layanan utama.",
+};
+function localize(variant: string) {
+  return variant
+    .replace(/cards?/, "kartu")
+    .replace("Question", "pertanyaan")
+    .replace("minutes", "menit");
+}
+---
+
+<article class:list={["price-group", { extras: name === "Additional Cards" }]}>
+  <h3 id={"service-" + items[0].id} lang="en">{name}</h3>
+  {
+    name === "Love Package" ? (
+      <p lang="en">
+        For every kind of connection — crushes, exes, lovers, situationships,
+        and unfinished stories.
+      </p>
+    ) : (
+      <p>{hints[name]}</p>
+    )
+  }
+  <ul>
+    {
+      items.map((item) => {
+        const variant = localize(item.variant);
+        const price = "Rp" + item.priceIDR.toLocaleString("id-ID");
+        return (
+          <li data-service={item.id}>
+            {name === "Additional Cards" ? (
+              <div>
+                <span>{variant}</span>
+                <strong>{price}</strong>
+              </div>
+            ) : (
+              <a
+                href="#booking"
+                data-pick={item.id}
+                aria-describedby={"service-" + items[0].id}
+              >
+                <span>{variant}</span>
+                <strong>{price}</strong>
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M3 10h14m-6-6 6 6-6 6" />
+                </svg>
+              </a>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</article>

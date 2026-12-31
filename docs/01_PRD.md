@@ -1,5 +1,13 @@
 # Sunny Whispers — Product Requirements Document
 
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Pelanggan dapat memilih satu dari tujuh varian utama dari daftar harga atau kalkulator, dengan nol atau satu dari tiga tambahan kartu. Tampilkan biaya per bagian dan total IDR, sediakan reset dan pratinjau pesan. Buka WhatsApp dengan rincian pilihan hanya setelah ada layanan utama. Pengunjung yang mengirim pesan. Pembayaran QRIS, konfirmasi dan sesi melalui WhatsApp. Tanpa akun, formulir data pribadi atau transaksi di situs.
+
+Pemilik mengizinkan publikasi 40 referensi testimoni dan penggunaan karya Wyspell asli. Pisahkan izin dari ketersediaan berkas. Tampilkan hanya kutipan anonim dan gambar terverifikasi. Galeri berfungsi sebagai referensi visual. Pages tetap demonstrasi nontransaksional.
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 | Metadata | Nilai |
 |---|---|
 | Versi | 1.0 |

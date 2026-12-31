@@ -1,0 +1,62 @@
+[
+  {
+    "id": "S01",
+    "group": "Yes or No (short answer)",
+    "variant": "1 Question",
+    "priceIDR": 5000
+  },
+  {
+    "id": "S02",
+    "group": "General Reading (clear answer)",
+    "variant": "3 cards / 1 Question",
+    "priceIDR": 10000
+  },
+  {
+    "id": "S03",
+    "group": "General Reading (clear answer)",
+    "variant": "6 cards / 1 Question",
+    "priceIDR": 16000
+  },
+  {
+    "id": "S04",
+    "group": "Love Package",
+    "variant": "6 cards / 1 Question",
+    "priceIDR": 25000
+  },
+  {
+    "id": "S05",
+    "group": "Reading Session",
+    "variant": "15 minutes",
+    "priceIDR": 35000
+  },
+  {
+    "id": "S06",
+    "group": "Reading Session",
+    "variant": "30 minutes",
+    "priceIDR": 65000
+  },
+  {
+    "id": "S07",
+    "group": "Career Reading",
+    "variant": "6 cards / 1 Question",
+    "priceIDR": 28000
+  },
+  {
+    "id": "S08",
+    "group": "Additional Cards",
+    "variant": "1 card",
+    "priceIDR": 5000
+  },
+  {
+    "id": "S09",
+    "group": "Additional Cards",
+    "variant": "3 cards",
+    "priceIDR": 10000
+  },
+  {
+    "id": "S10",
+    "group": "Additional Cards",
+    "variant": "6 cards",
+    "priceIDR": 15000
+  }
+]

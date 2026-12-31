@@ -1,0 +1,128 @@
+---
+import { testimonials } from "../content/testimonials";
+---
+
+{
+  testimonials.length > 0 && (
+    <section id="testimoni" class="section chapter chapter-testimonials">
+      <div class="container">
+        <p class="eyebrow">Testimoni</p>
+        <h2 lang="en">A few words from our clients</h2>
+        <p>
+          Cuplikan pesan asli yang dibagikan dengan izin. Ketuk gambar untuk
+          memperbesar.
+        </p>
+        <div class="testimonial-controls" hidden>
+          <>
+            <button id="all" aria-expanded="false" aria-controls="quote-track">
+              Lihat semua
+            </button>
+            <output id="position" aria-live="polite" />
+            <button
+              type="button"
+              id="quote-prev"
+              aria-label="Testimoni sebelumnya"
+            >
+              ←
+            </button>
+          </>
+          <button
+            type="button"
+            id="quote-next"
+            aria-label="Testimoni berikutnya"
+          >
+            →
+          </button>
+        </div>
+        <div
+          class="rail"
+          id="quote-track"
+          tabindex="0"
+          role="region"
+          aria-label="Testimoni pelanggan"
+        >
+          {testimonials.map((t) => (
+            <figure class="testimonial" data-testimonial={t.id}>
+              <a href={"/feedback/" + t.id + ".webp"} aria-haspopup="dialog">
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width={t.width}
+                  height={t.height}
+                  src={"/feedback/" + t.id + ".webp"}
+                  alt={t.quote}
+                />
+              </a>
+              <figcaption>
+                {t.attribution}
+                <span aria-hidden="true">↗</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+      <dialog id="story" aria-label="Pesan pelanggan">
+        <>
+          <button type="button">Tutup</button>
+          <div class="story-content" />
+        </>
+      </dialog>
+    </section>
+  )
+}
+<script>
+  const track = document.querySelector<HTMLElement>("#quote-track");
+  const controls = document.querySelector<HTMLElement>(
+    "#testimoni .testimonial-controls",
+  );
+  const prev = document.querySelector<HTMLButtonElement>("#quote-prev");
+  const next = document.querySelector<HTMLButtonElement>("#quote-next");
+  if (track && controls && prev && next) {
+    const dialog = document.querySelector<HTMLDialogElement>("#story")!;
+    dialog.querySelector("button")!.onclick = () => dialog.close();
+    track.querySelectorAll("a").forEach((link) => {
+      link.onclick = (event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        const image = link
+          .querySelector("img")!
+          .cloneNode() as HTMLImageElement;
+        image.loading = "eager";
+        dialog.querySelector(".story-content")!.replaceChildren(image);
+        dialog.showModal();
+      };
+    });
+    controls.hidden = false;
+    const toggle = document.querySelector<HTMLButtonElement>("#all")!;
+    const indicator = document.querySelector<HTMLElement>("#position")!;
+    const items = Array.from(track.children) as HTMLElement[];
+    const stride = () =>
+      items[1]?.offsetLeft - items[0].offsetLeft || track.clientWidth;
+    const sync = () => {
+      const first = Math.round(track.scrollLeft / stride()) + 1;
+      const last = Math.min(
+        items.length,
+        first + Math.round(track.clientWidth / stride()) - 1,
+      );
+      indicator.textContent =
+        (first === last ? first : first + "–" + last) + " / " + items.length;
+      prev.disabled = track.scrollLeft < 1;
+      next.disabled =
+        track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    };
+    const move = (n: number) => track.scrollBy({ left: n * stride() });
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
+    track.onscroll = sync;
+    new ResizeObserver(sync).observe(track);
+    toggle.onclick = () => {
+      const open = track.classList.toggle("expanded");
+      toggle.textContent = open ? "Ringkas" : "Lihat semua";
+      toggle.setAttribute("aria-expanded", String(open));
+      indicator.hidden = prev.hidden = next.hidden = open;
+      track.scrollLeft = 0;
+      sync();
+    };
+    sync();
+  }
+</script>

@@ -1,0 +1,46 @@
+name: Website checks
+on:
+  pull_request:
+    branches: [develop]
+  push:
+    branches: [develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Require the website source and lockfile
+        run: |
+          for file in package.json package-lock.json src/pages/index.astro; do
+            if [ ! -s "$file" ]; then
+              echo "::error::Missing $file. Restore the source and lockfile before CI."
+              exit 1
+            fi
+          done
+      - run: npm ci
+      - run: npm run validate:content
+      - run: npm run check
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run build
+      - run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - run: npm run test:e2e -- --reporter=github,line
+      - run: npm audit --audit-level=high
+      - name: Smoke test Workers review after the feature build
+        if: github.event_name == 'pull_request' && github.head_ref == 'feature/website-mvp' && github.event.pull_request.head.repo.full_name == github.repository
+        timeout-minutes: 4
+        run: node scripts/check-workers.mjs

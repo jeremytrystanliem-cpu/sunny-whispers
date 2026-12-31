@@ -1,0 +1,195 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Header from "../components/Header.astro";
+import WhatsAppLink from "../components/WhatsAppLink.astro";
+import Services from "../components/Services.astro";
+import Booking from "../components/Booking.astro";
+import Testimonials from "../components/Testimonials.astro";
+import { site, whatsappLink } from "../content/site";
+const visualReview = import.meta.env.BASE_URL.startsWith("/sunny-whispers");
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<BaseLayout>
+  <Header />
+  <main id="main" tabindex="-1">
+    {
+      visualReview && (
+        <p class="container" role="note">
+          {
+            "Preview desain Sunny Whispers — bukan penawaran layanan. Pemesanan dan pembayaran tidak tersedia di halaman ini."
+          }
+        </p>
+      )
+    }
+    <section class="container section hero">
+      <div>
+        <p class="eyebrow" lang="en">Tarot reading</p>
+        <h1 lang="en">A little corner for the questions on your mind.</h1>
+        <p lang="en">
+          Curious about love, career, or what the future holds? Let the cards
+          help you explore the possibilities and find a little clarity.
+        </p>
+        <div class="actions">
+          <WhatsAppLink
+            label="Book your session now!"
+            message="Halo Sunny Whispers! Aku ingin memulai sesi tarot reading. Bagaimana cara memesannya?"
+          /><a href="#layanan">Lihat layanan &amp; harga</a>
+        </div>
+      </div>
+      <img
+        class="hero-art"
+        alt=""
+        width="1200"
+        height="800"
+        fetchpriority="high"
+        src={`${base}/sw-hero-cat-800w.webp`}
+        srcset={`${base}/sw-hero-cat-480w.webp 480w, ${base}/sw-hero-cat-800w.webp 800w, ${base}/sw-hero-cat-1200w.webp 1200w`}
+        sizes="(min-width: 1264px) 588px, (min-width: 1024px) calc(50vw - 44px), (min-width: 768px) calc(50vw - 36px), calc(100vw - 32px)"
+      />
+    </section>
+    <section id="tentang" class="section chapter chapter-about">
+      <div class="container">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow" lang="en">ABOUT SUNNY</p>
+            <h2 lang="en">
+              Sunny is a little space for all your stories and reflections.
+            </h2>
+            <p>
+              Setiap reading dimulai dari cerita dan pertanyaanmu. <span
+                lang="en"
+              >
+                Feel free to share what's on your mind, whether it's about love,
+                career, or anything you've been wondering about.
+              </span>
+            </p>
+            <p lang="en">
+              Through the cards let's explore different perspectives, uncover
+              possibilities, and find a little clarity along the way.
+            </p>
+            <p lang="en">
+              <em>Because sometimes, all we need is a little guidance.</em>
+            </p>
+            <a class="about-link" href="#layanan">
+              Temukan layanan yang cocok <span aria-hidden="true">↓</span>
+            </a>
+          </div><aside class="reflections" aria-labelledby="questions">
+            <h3 id="questions">Bingung mulai dari mana?</h3>
+            <ul>
+              <li>Apa yang sebenarnya aku butuhkan dalam hubungan ini?</li>
+              <li>Apa yang perlu aku pertimbangkan sebelum pindah kerja?</li>
+            </ul>
+            <img
+              src={base + "/sw-hero-cat-480w.webp"}
+              width="480"
+              height="320"
+              loading="lazy"
+              alt=""
+            />
+          </aside>
+        </div>
+      </div>
+    </section>
+    <div class="chapter chapter-services">
+      <Services /><Booking />
+    </div>{!visualReview && <Testimonials />}
+    <section id="cara-pesan" class="container section chapter-process">
+      <p class="eyebrow" lang="en">How it works</p>
+      <h2>Cara pesan</h2>
+      {
+        visualReview ? (
+          <p>
+            Kenali layanan, bandingkan harga, dan coba hitung estimasi pilihanmu
+            di halaman ini.
+          </p>
+        ) : (
+          <ol class="steps">
+            <li>
+              <h3>Pilih layanan</h3>Tentukan jenis reading dan tambahan kartu
+              jika perlu.
+            </li>
+            <li>
+              <h3>Konfirmasi pesanan</h3>Periksa rincian, lalu kirim pesan
+              melalui WhatsApp.
+            </li>
+            <li>
+              <h3>Pembayaran QRIS</h3>Bayar dengan QRIS dan konfirmasikan
+              pembayaran melalui WhatsApp.
+            </li>
+            <li>
+              <h3>Mulai reading</h3>Ceritakan pertanyaanmu dan ikuti sesi
+              langsung melalui WhatsApp.
+            </li>
+          </ol>
+        )
+      }
+    </section>
+    <section id="faq" class="container section faq chapter-faq">
+      <p class="eyebrow" lang="en">Before your reading</p>
+      <h2>Pertanyaan umum</h2>
+      <details>
+        <summary>Deck apa yang digunakan?</summary><p>
+          Sunny Whispers menggunakan {site.deck}.
+        </p>
+      </details>
+      <details>
+        <summary>Di mana sesi reading berlangsung?</summary><p>
+          {
+            visualReview
+              ? "Sesi reading tidak tersedia pada halaman demonstrasi ini."
+              : "Pemesanan dan sesi reading dilakukan melalui WhatsApp."
+          }
+        </p>
+      </details>
+      <details>
+        <summary>Apakah website memproses pembayaran?</summary><p>
+          {
+            visualReview
+              ? "Tidak. Halaman demonstrasi ini tidak menerima pembayaran."
+              : "Tidak. Pembayaran menggunakan QRIS dan dikonfirmasi melalui WhatsApp."
+          }
+        </p>
+      </details>
+    </section>
+    <section class="container section">
+      <div class="closing">
+        <h2 lang="en">Still have questions?</h2><WhatsAppLink
+          label="Chat with us on WhatsApp"
+          message="Halo Sunny Whispers! Aku ingin bertanya tentang layanan tarot reading."
+        />
+      </div>
+    </section>
+  </main>
+  <footer id="kontak" class="container section">
+    <div>
+      <p class="brand">{site.brand}</p>
+      <address>
+        {
+          visualReview ? (
+            <span>Tarot reading dengan Wyspell Cat Deck.</span>
+          ) : (
+            <>
+              <a
+                href={whatsappLink(
+                  "Halo Sunny Whispers! Aku ingin mengetahui lebih lanjut tentang layanan tarot reading.",
+                )}
+              >
+                WhatsApp: {site.phone}
+              </a>
+              <a href={site.x}>X: {site.handle}</a>
+            </>
+          )
+        }
+      </address>
+    </div>
+    <img
+      class="lockup"
+      src={`${base}/sw-brand-lockup.webp`}
+      width="768"
+      height="512"
+      loading="lazy"
+      alt=""
+    />
+  </footer>
+</BaseLayout>

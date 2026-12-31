@@ -1,0 +1,165 @@
+---
+import services from "../content/services.json";
+import { site } from "../content/site";
+const visualReview = import.meta.env.BASE_URL.startsWith("/sunny-whispers");
+const primary = services.filter((s) => s.group !== "Additional Cards");
+const extras = services.filter((s) => s.group === "Additional Cards");
+---
+
+<section id="booking" class="container section">
+  <div class="booking-panel" data-booking>
+    <p class="eyebrow" lang="en">Your session</p>
+    <h2>Atur sesi reading kamu</h2>
+    <p>Pilih satu layanan utama dan tambahan kartu jika diperlukan.</p>
+    <div class="booking-grid">
+      <div class="booking-fields">
+        <label for="reading">Layanan utama</label>
+        <select required id="reading">
+          <option value="">Pilih layanan</option>
+          {
+            primary.map((s) => (
+              <option
+                value={s.id}
+                data-price={s.priceIDR}
+                data-name={s.group.split(" (")[0]}
+                data-variant={s.variant}
+              >
+                {s.group.split(" (")[0]} — {s.variant}
+              </option>
+            ))
+          }
+        </select>
+        <label for="extra">Tambahan kartu (opsional)</label>
+        <select id="extra" disabled>
+          <option value="">Tanpa tambahan</option>
+          {
+            extras.map((s) => (
+              <option
+                value={s.id}
+                data-price={s.priceIDR}
+                data-name={s.variant}
+              >
+                {s.variant} — Rp{s.priceIDR.toLocaleString("id-ID")}
+              </option>
+            ))
+          }
+        </select>
+        <button id="reset" type="button">Atur ulang</button>
+      </div>
+      <div class="booking-summary">
+        <h3>Ringkasan pilihan</h3>
+        <p id="booking-detail">Belum ada layanan dipilih.</p>
+        <p id="costs"></p><p>Estimasi total</p>
+        <output id="booking-total" aria-live="polite">Rp0</output>
+        {
+          visualReview ? (
+            <p>Simulasi harga untuk review desain; pemesanan tidak tersedia.</p>
+          ) : (
+            <>
+              <>
+                <details hidden id="preview">
+                  <>
+                    <summary>Pratinjau pesan WhatsApp</summary>
+                    <p />
+                  </>
+                </details>
+                <a
+                  id="booking-send"
+                  lang="en"
+                  class="booking-send"
+                  data-wa={site.whatsapp}
+                  aria-disabled="true"
+                >
+                  Continue on WhatsApp
+                </a>
+              </>
+              <p>Pesanan dan pembayaran dikonfirmasi langsung melalui chat.</p>
+              <noscript>
+                Aktifkan JavaScript untuk kalkulator, atau gunakan tautan
+                WhatsApp di bagian kontak.
+              </noscript>
+            </>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const reading = document.querySelector<HTMLSelectElement>("#reading");
+  const extra = document.querySelector<HTMLSelectElement>("#extra");
+  const detail = document.querySelector("#booking-detail");
+  const total = document.querySelector("#booking-total");
+  const send = document.querySelector<HTMLAnchorElement>("#booking-send");
+  if (reading && extra && detail && total) {
+    const money = (n: number) => "Rp" + n.toLocaleString("id-ID");
+    const update = () => {
+      const main = reading.selectedOptions[0];
+      if (!reading.value) extra.value = "";
+      const addon = extra.selectedOptions[0];
+      const amount = reading.value
+        ? Number(main.dataset.price) + Number(addon.dataset.price || 0)
+        : 0;
+      extra.disabled = !reading.value;
+      document.querySelector("#costs")!.textContent = reading.value
+        ? "Layanan " +
+          money(Number(main.dataset.price)) +
+          " · Tambahan " +
+          money(Number(addon.dataset.price || 0))
+        : "";
+      const names = reading.value
+        ? main.dataset.name +
+          " — " +
+          main.dataset.variant +
+          (extra.value ? " + " + addon.dataset.name : "")
+        : "";
+      detail.textContent = names || "Belum ada layanan dipilih.";
+      total.textContent = money(amount);
+      if (send) {
+        const preview = document.querySelector<HTMLDetailsElement>("#preview")!;
+        preview.hidden = !reading.value;
+        if (!reading.value) {
+          preview.open = false;
+          preview.querySelector("p")!.textContent = "";
+        }
+        if (reading.value) {
+          const message = [
+            "Halo Sunny Whispers! Aku ingin memesan tarot reading.",
+            "",
+            "Layanan: " + main.dataset.name,
+            "Varian: " + main.dataset.variant,
+            "Tambahan kartu: " +
+              (extra.value ? addon.dataset.name : "Tidak ada"),
+            "Estimasi total: " + money(amount),
+            "",
+            "Mohon konfirmasi pesanan dan informasi pembayaran QRIS. Terima kasih!",
+          ].join("\n");
+          preview.querySelector("p")!.textContent = message;
+          send.href = send.dataset.wa + "?text=" + encodeURIComponent(message);
+          send.removeAttribute("aria-disabled");
+        } else {
+          send.removeAttribute("href");
+          send.setAttribute("aria-disabled", "true");
+        }
+      }
+    };
+    document.querySelector("#reset")?.addEventListener("click", () => {
+      reading.value = "";
+      update();
+      reading.focus();
+    });
+    document
+      .querySelectorAll<HTMLAnchorElement>("[data-pick]")
+      .forEach((link) =>
+        link.addEventListener("click", () => {
+          reading.value = link.dataset.pick!;
+          extra.value = "";
+          update();
+          reading.focus({ preventScroll: true });
+        }),
+      );
+    reading.addEventListener("change", update);
+    extra.addEventListener("change", update);
+    update();
+  }
+</script>

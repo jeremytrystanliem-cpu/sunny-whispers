@@ -1,0 +1,208 @@
+[
+  {
+    "width": 375,
+    "order": [
+      [
+        "Lewati ke konten",
+        "2px",
+        "solid",
+        "#main"
+      ],
+      [
+        "Sunny Whispers",
+        "2px",
+        "solid",
+        "/"
+      ],
+      [
+        "Menu ☰",
+        "2px",
+        "solid",
+        null
+      ],
+      [
+        "Tentang",
+        "2px",
+        "solid",
+        "#tentang"
+      ],
+      [
+        "Layanan",
+        "2px",
+        "solid",
+        "#layanan"
+      ],
+      [
+        "Cara pesan",
+        "2px",
+        "solid",
+        "#cara-pesan"
+      ],
+      [
+        "Kontak",
+        "2px",
+        "solid",
+        "#kontak"
+      ],
+      [
+        "Pesan via WhatsApp",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "Lihat layanan & harga",
+        "2px",
+        "solid",
+        "#layanan"
+      ],
+      [
+        "Pesan via WhatsApp",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "Pesan via WhatsApp",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "WhatsApp: +62 877-1732-6491",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "X: @sunnywhispers8",
+        "2px",
+        "solid",
+        "https://x.com/sunnywhispers8"
+      ]
+    ],
+    "animationCount": 0,
+    "landmarks": [
+      "  - /url: \"#main\"",
+      "- banner:",
+      "  - navigation \"Navigasi utama\":",
+      "- main:",
+      "  - heading \"Sebuah ruang kecil untuk merenung lewat tarot.\" [level=1]",
+      "  - heading \"Tentang Sunny Whispers\" [level=2]",
+      "  - heading \"Layanan & harga\" [level=2]",
+      "    - heading \"Yes or No\" [level=3]",
+      "    - heading \"General Reading\" [level=3]",
+      "    - heading \"Love Package\" [level=3]",
+      "    - heading \"Reading Session\" [level=3]",
+      "    - heading \"Career Reading\" [level=3]",
+      "    - heading \"Additional Cards\" [level=3]",
+      "  - heading \"Cara pesan\" [level=2]",
+      "  - heading \"Pembayaran QRIS\" [level=3]",
+      "  - heading \"Ada yang ingin ditanyakan?\" [level=2]",
+      "- contentinfo:"
+    ]
+  },
+  {
+    "width": 1440,
+    "order": [
+      [
+        "Lewati ke konten",
+        "2px",
+        "solid",
+        "#main"
+      ],
+      [
+        "Sunny Whispers",
+        "2px",
+        "solid",
+        "/"
+      ],
+      [
+        "Tentang",
+        "2px",
+        "solid",
+        "#tentang"
+      ],
+      [
+        "Layanan",
+        "2px",
+        "solid",
+        "#layanan"
+      ],
+      [
+        "Cara pesan",
+        "2px",
+        "solid",
+        "#cara-pesan"
+      ],
+      [
+        "Kontak",
+        "2px",
+        "solid",
+        "#kontak"
+      ],
+      [
+        "Pesan via WhatsApp",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "Pesan via WhatsApp",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "Lihat layanan & harga",
+        "2px",
+        "solid",
+        "#layanan"
+      ],
+      [
+        "Pesan via WhatsApp",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "Pesan via WhatsApp",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "WhatsApp: +62 877-1732-6491",
+        "2px",
+        "solid",
+        "https://wa.me/6287717326491"
+      ],
+      [
+        "X: @sunnywhispers8",
+        "2px",
+        "solid",
+        "https://x.com/sunnywhispers8"
+      ]
+    ],
+    "animationCount": 0,
+    "landmarks": [
+      "  - /url: \"#main\"",
+      "- banner:",
+      "  - navigation \"Navigasi utama\":",
+      "- main:",
+      "  - heading \"Sebuah ruang kecil untuk merenung lewat tarot.\" [level=1]",
+      "  - heading \"Tentang Sunny Whispers\" [level=2]",
+      "  - heading \"Layanan & harga\" [level=2]",
+      "    - heading \"Yes or No\" [level=3]",
+      "    - heading \"General Reading\" [level=3]",
+      "    - heading \"Love Package\" [level=3]",
+      "    - heading \"Reading Session\" [level=3]",
+      "    - heading \"Career Reading\" [level=3]",
+      "    - heading \"Additional Cards\" [level=3]",
+      "  - heading \"Cara pesan\" [level=2]",
+      "  - heading \"Pembayaran QRIS\" [level=3]",
+      "  - heading \"Ada yang ingin ditanyakan?\" [level=2]",
+      "- contentinfo:"
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+---
+import services from "../content/services.json";
+import PriceGroup from "./PriceGroup.astro";
+import WhatsAppLink from "./WhatsAppLink.astro";
+const visualReview = import.meta.env.BASE_URL.startsWith("/sunny-whispers");
+const groups = [...new Set(services.map((s) => s.group))];
+---
+
+<section id="layanan" class="container section">
+  <div class="price-heading">
+    <p class="eyebrow" lang="en">Find your reading</p>
+    <h2>Layanan &amp; harga</h2>
+    <p>
+      {
+        visualReview
+          ? "Harga adalah referensi desain, bukan penawaran."
+          : "Ketuk harga untuk memilih layanan dan melihat estimasi totalnya."
+      }
+    </p>
+  </div>
+  <div class="price-panel">
+    <div class="price-grid">
+      {
+        groups.map((group) => (
+          <PriceGroup
+            group={group}
+            items={services.filter((s) => s.group === group)}
+          />
+        ))
+      }
+    </div>
+    <div class="price-help">
+      <p lang="en">Need help choosing?</p><WhatsAppLink
+        label="Ask ! ♡"
+        message="Halo Sunny Whispers! Aku sudah melihat daftar harga. Boleh bantu memilih layanan yang sesuai?"
+      />
+    </div>
+  </div>
+</section>

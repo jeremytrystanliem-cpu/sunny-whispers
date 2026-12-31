@@ -1,5 +1,23 @@
 # Sunny Whispers — UI/UX Design
 
+## Revisi Tentang tanpa foto kartu
+
+Bagian Tentang mengganti galeri dengan dua contoh pertanyaan refleksi tentang hubungan dan karier. Gelembung percakapan memakai warna merek dan ilustrasi kucing yang sudah tersedia. Contoh ditulis sebagai inspirasi pengunjung dan tidak berasal dari percakapan pelanggan.
+
+Catatan galeri berikut bersifat historis.
+
+## Revisi tampilan kartu dan layanan
+
+Tiga kartu ditata seperti kipas dengan bingkai terang, orbit dan aksen bintang di samping cerita Sunny Whispers. Pengunjung bisa langsung membuka kartu. Tombol Jelajahi kartu menampilkan nama dan filter. Di layar kecil, kartu berada setelah pengantar.
+
+Layanan dikelompokkan berdasarkan pertanyaan atau durasi. Setiap baris berwarna krem memuat varian, harga dan tanda panah menuju kalkulator. Tambahan kartu ditempatkan pada latar yang lebih gelap dan dilabeli opsional. Deskripsi Love Package dan sepuluh harga dipertahankan.
+
+## Kandidat tinjauan klien · 30 Desember 2026
+
+Referensi visual berupa ekspor Figma yang dilampirkan. File Figma langsung tidak dapat diakses. Hero dua kolom berubah menjadi susunan vertikal di bawah 768 px. Header mempertahankan tombol ikon berlabel Menu, Escape dan perpindahan fokus. Bagian tentang dan testimoni berlatar krem, daftar harga memakai biru, kalkulator memakai peach muda. Langkah pemesanan bernomor, FAQ menggunakan disclosure bawaan browser. Kutipan dapat digeser, dinavigasi dengan tombol atau dibuka sekaligus tanpa autoplay. Tinjauan visual tersedia di docs/rc/.
+
+Catatan berikut merupakan riwayat dan berlaku sejauh konsisten dengan pembaruan ini.
+
 Versi 0.3 | 29 Desember 2026 | Baseline internal disetujui; high-fidelity PROPOSED
 
 ## 1. Design Overview
